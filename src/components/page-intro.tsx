@@ -1,10 +1,12 @@
+import { Eyebrow } from "./eyebrow";
+
 export function PageIntro({ eyebrow, title, text }: { eyebrow: string; title: string; text: string }) {
   return (
     <section className="contour-bg bg-deep text-deep-foreground">
-      <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-        <p className="text-sm font-medium uppercase tracking-[0.2em] text-accent">{eyebrow}</p>
-        <h1 className="mt-4 max-w-3xl font-serif text-4xl md:text-6xl">{title}</h1>
-        <p className="mt-5 max-w-2xl text-lg opacity-85">{text}</p>
+      <div className="mx-auto max-w-7xl px-5 py-16 md:py-24">
+        <Eyebrow>{eyebrow}</Eyebrow>
+        <h1 className="mt-6 max-w-3xl font-serif text-4xl leading-[1.06] md:text-6xl">{title}</h1>
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-deep-foreground/70 md:text-lg">{text}</p>
       </div>
     </section>
   );

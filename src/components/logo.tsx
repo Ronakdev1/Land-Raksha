@@ -1,9 +1,15 @@
 export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-      <rect width="64" height="64" rx="12" className="fill-deep" />
-      <path d="M32 12 50 19v13c0 11-8 18-18 21-10-3-18-10-18-21V19z" fill="none" className="stroke-deep-foreground" strokeWidth="4" strokeLinejoin="round" />
-      <path d="M22 38c6-8 14-8 20-14" className="stroke-accent" strokeWidth="4" strokeLinecap="round" fill="none" />
+    <svg viewBox="0 0 64 64" className={className} aria-hidden="true" fill="none">
+      <path
+        d="M32 6 54 14v18c0 15-9 24-22 28C19 56 10 47 10 32V14z"
+        className="stroke-gold"
+        strokeWidth="2.5"
+        strokeLinejoin="round"
+      />
+      <circle cx="32" cy="23" r="4.5" className="stroke-gold" strokeWidth="2.5" />
+      <path d="M32 27.5V43" className="stroke-gold" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M23 38c6 4.5 12 4.5 18 0" className="stroke-gold" strokeWidth="2.5" strokeLinecap="round" />
     </svg>
   );
 }
