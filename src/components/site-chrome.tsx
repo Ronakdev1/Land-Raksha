@@ -20,7 +20,7 @@ export function SiteHeader() {
           <LogoMark className="h-8 w-8" />
           <span className="flex flex-col leading-none">
             <span className="font-serif text-lg font-semibold tracking-[0.14em] uppercase">Land Raksha</span>
-            <span className="mt-1 text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+            <span className="mt-1 hidden text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground sm:block">
               Property Protection
             </span>
           </span>
@@ -41,21 +41,28 @@ export function SiteHeader() {
           to="/plans"
           className="shrink-0 rounded-full bg-deep px-5 py-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-deep-foreground transition-colors hover:bg-forest"
         >
-          Protect your property
+          <span className="sm:hidden">Protect</span>
+          <span className="hidden sm:inline">Protect your property</span>
         </Link>
       </div>
-      <nav className="flex gap-5 overflow-x-auto border-t border-border px-5 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] xl:hidden">
-        {nav.map((n) => (
-          <Link
-            key={n.to}
-            to={n.to}
-            className="shrink-0 text-muted-foreground"
-            activeProps={{ className: "text-foreground" }}
-          >
-            {n.label}
-          </Link>
-        ))}
-      </nav>
+      <div className="relative xl:hidden">
+        <nav className="flex gap-5 overflow-x-auto border-t border-border px-5 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em]">
+          {nav.map((n) => (
+            <Link
+              key={n.to}
+              to={n.to}
+              className="shrink-0 text-muted-foreground"
+              activeProps={{ className: "text-foreground" }}
+            >
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-background to-transparent"
+        />
+      </div>
     </header>
   );
 }

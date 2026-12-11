@@ -47,7 +47,7 @@ function Contact() {
         text="Tell us where your property is and what you are worried about. We will tell you honestly whether we can serve it now."
       />
       <section className="bg-background">
-        <div className="mx-auto max-w-7xl px-5 py-20">
+        <div className="mx-auto max-w-7xl px-5 pt-12 pb-20">
           <div className="grid gap-5 md:grid-cols-3">
             {ways.map((w) => (
               <a

@@ -5,7 +5,7 @@ import { SectionHeading } from "../section-heading";
 export function PlanCards({ heading = true }: { heading?: boolean }) {
   return (
     <section className="bg-background">
-      <div className="mx-auto max-w-7xl px-5 py-20 md:py-24">
+      <div className={`mx-auto max-w-7xl px-5 ${heading ? "py-20 md:py-24" : "pt-10 pb-20"}`}>
         {heading ? (
           <SectionHeading
             eyebrow="Protection plans"

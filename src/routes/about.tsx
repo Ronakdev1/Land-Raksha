@@ -50,7 +50,7 @@ function About() {
         text="We started Land Raksha for families who own land back home but live in another city or another country — and worry about it every day."
       />
       <section className="bg-background">
-        <div className="mx-auto max-w-7xl px-5 py-20">
+        <div className="mx-auto max-w-7xl px-5 pt-12 pb-20">
           <div className="grid gap-12 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:items-center">
             <div>
               <p className="max-w-xl font-serif text-2xl leading-relaxed md:text-[1.75rem]">

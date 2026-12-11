@@ -50,7 +50,7 @@ function HowItWorks() {
       />
       <Process heading={false} />
       <section className="bg-background">
-        <div className="mx-auto max-w-7xl px-5 py-20">
+        <div className="mx-auto max-w-7xl px-5 pt-12 pb-20">
           <div className="grid gap-10 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-start">
             <div>
               <p className="flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-gold">

@@ -34,7 +34,7 @@ function Services() {
         text="Each service is delivered by our own verified field executives and documented in your portal, so nothing depends on a verbal update."
       />
       <section className="bg-background">
-        <div className="mx-auto max-w-7xl px-5 py-20">
+        <div className="mx-auto max-w-7xl px-5 pt-12 pb-20">
           <div className="grid gap-5 md:grid-cols-2">
             {services.map((s, i) => (
               <div key={s.id} className="rounded-3xl border border-border bg-card p-8 md:p-10">
@@ -57,7 +57,7 @@ function Services() {
         </div>
       </section>
       <section className="bg-secondary">
-        <div className="mx-auto max-w-7xl px-5 py-20">
+        <div className="mx-auto max-w-7xl px-5 pt-12 pb-20">
           <div className="grid gap-10 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-start">
             <div>
               <p className="flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-gold">
