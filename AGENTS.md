@@ -51,4 +51,4 @@ Common findings:
 - Contact details live only in src/lib/site.ts. Why: one place to swap demo details for real ones.
 - All marketing copy, plans, service areas and checklists live in src/lib/content.ts; page sections are components under src/components/home/ that take a `heading` flag. Why: one page can show a section once or twice without repeating its title.
 - Logo = cropped symbol image (src/assets/logo-symbol.png) on the left plus the name as live text, via LogoMark. Why: crisp, editable name next to the mark.
-- Scroll animations: ScrollReveal in __root.tsx tags `main section > div > *` with data-reveal; styles in styles.css. Why: one global effect, no per-section code.
+- Scroll animations: ScrollReveal in __root.tsx tags section content and grid cards with data-reveal, rescanning main via MutationObserver on navigation; styles in styles.css. Why: one global effect for every page.
