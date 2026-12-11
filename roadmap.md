@@ -9,6 +9,7 @@
 - [x] Changed the fonts to Outfit and DM Sans
 - [x] Set the phone and WhatsApp number to +91 98856 23222
 - [x] Added and tested WhatsApp click-to-chat with a pre-filled enquiry message
+- [x] Applied the approved roof-and-check logo to the header, footer and browser tab
 
 ## Open
 - [ ] Real email address, office address and opening hours remain placeholders

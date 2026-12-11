@@ -16,13 +16,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-30 border-b border-border bg-background/92 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
         <Link to="/" className="flex shrink-0 items-center gap-2.5">
-          <LogoMark className="h-8 w-8" />
-          <span className="flex flex-col leading-none">
-            <span className="font-serif text-lg font-semibold tracking-[0.14em] uppercase">Land Raksha</span>
-            <span className="mt-1 hidden text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground sm:block">
-              Property Protection
-            </span>
-          </span>
+          <LogoMark />
         </Link>
         <nav className="hidden items-center gap-6 text-[0.7rem] font-semibold uppercase tracking-[0.14em] xl:flex">
           {nav.map((n) => (
@@ -71,8 +65,7 @@ export function SiteFooter() {
     <footer className="bg-deep text-deep-foreground">
       <div className="mx-auto max-w-7xl px-5 py-16">
         <div className="flex flex-wrap items-center gap-3">
-          <LogoMark className="h-8 w-8" />
-          <p className="font-serif text-lg tracking-[0.12em] uppercase">Land Raksha</p>
+          <LogoMark className="h-12 w-56" />
         </div>
         <p className="mt-4 max-w-md text-sm uppercase tracking-[0.18em] text-deep-foreground/55">{tagline}</p>
         <div className="mt-12 grid gap-10 md:grid-cols-3">
