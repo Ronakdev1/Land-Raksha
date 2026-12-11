@@ -12,3 +12,4 @@
 
 ## Open
 - [ ] Real email address, office address and opening hours remain placeholders
+- [x] Designed a new Land Raksha logo mark: green shield with a gold edge and a cream tree, used in the header, footer and browser tab
