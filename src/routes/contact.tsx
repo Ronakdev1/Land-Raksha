@@ -83,7 +83,7 @@ function Contact() {
           </div>
         </div>
       </section>
-      <CtaBand title="Your land is valuable. Make sure it is looked after." />
+      <CtaBand title="Your land is valuable. Make sure it is looked after." cta={false} />
     </>
   );
 }
