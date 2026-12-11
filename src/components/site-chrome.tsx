@@ -16,7 +16,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-30 border-b border-border bg-background/92 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
         <Link to="/" className="flex shrink-0 items-center gap-2.5">
-          <LogoMark />
+          <LogoMark size="h-8" textClass="text-2xl" />
         </Link>
         <nav className="hidden items-center gap-6 text-[0.7rem] font-semibold uppercase tracking-[0.14em] xl:flex">
           {nav.map((n) => (
@@ -30,13 +30,6 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <Link
-          to="/plans"
-          className="shrink-0 rounded-full bg-primary px-5 py-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-primary-foreground transition-colors hover:bg-primary/90"
-        >
-          <span className="sm:hidden">Protect</span>
-          <span className="hidden sm:inline">Protect your property</span>
-        </Link>
       </div>
       <div className="relative xl:hidden">
         <nav className="flex gap-5 overflow-x-auto border-t border-border px-5 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em]">
@@ -65,7 +58,7 @@ export function SiteFooter() {
     <footer className="bg-deep text-deep-foreground">
       <div className="mx-auto max-w-7xl px-5 py-16">
         <div className="flex flex-wrap items-center gap-3">
-          <LogoMark size="h-12" textClass="text-2xl" />
+          <LogoMark size="h-8" textClass="text-3xl" />
         </div>
         <p className="mt-4 max-w-md text-sm uppercase tracking-[0.18em] text-deep-foreground/55">{tagline}</p>
         <div className="mt-12 grid gap-10 md:grid-cols-3">
