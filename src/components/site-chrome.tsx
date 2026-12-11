@@ -65,7 +65,7 @@ export function SiteFooter() {
     <footer className="bg-deep text-deep-foreground">
       <div className="mx-auto max-w-7xl px-5 py-16">
         <div className="flex flex-wrap items-center gap-3">
-          <LogoMark className="h-12 w-56" />
+          <LogoMark size="h-12" textClass="text-2xl" />
         </div>
         <p className="mt-4 max-w-md text-sm uppercase tracking-[0.18em] text-deep-foreground/55">{tagline}</p>
         <div className="mt-12 grid gap-10 md:grid-cols-3">
