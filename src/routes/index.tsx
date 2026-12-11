@@ -5,6 +5,7 @@ import { Solution } from "../components/home/solution";
 import { Audiences } from "../components/home/audiences";
 import { ServicesGrid } from "../components/home/services-grid";
 import { Process } from "../components/home/process";
+import { Modes } from "../components/home/modes";
 import { PlanCards } from "../components/home/plan-cards";
 import { Reasons } from "../components/home/reasons";
 import { CtaBand } from "../components/home/cta-band";
@@ -40,6 +41,7 @@ function Index() {
       <Audiences />
       <ServicesGrid />
       <Process />
+      <Modes />
       <PlanCards />
       <Reasons />
       <CtaBand />

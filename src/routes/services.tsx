@@ -31,7 +31,7 @@ function Services() {
       <PageIntro
         eyebrow="Our services"
         title="Four services, one accountable team."
-        text="Each service is delivered by our own verified field executives and documented in your portal, so nothing depends on a verbal update."
+        text="Each service is delivered by our own verified field executives and documented in your inspection report, so nothing depends on a verbal update."
       />
       <section className="bg-background">
         <div className="mx-auto max-w-7xl px-5 pt-12 pb-20">

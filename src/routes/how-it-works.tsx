@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "../components/page-intro";
 import { Process } from "../components/home/process";
+import { Modes } from "../components/home/modes";
 import { CtaBand } from "../components/home/cta-band";
 import { solution } from "../lib/content";
 
@@ -49,6 +50,7 @@ function HowItWorks() {
         text="A short onboarding, then a predictable rhythm of visits and reports for the rest of the year."
       />
       <Process heading={false} />
+      <Modes />
       <section className="bg-background">
         <div className="mx-auto max-w-7xl px-5 pt-12 pb-20">
           <div className="grid gap-10 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-start">

@@ -98,7 +98,7 @@ export const audiences = [
   },
   {
     title: "Property investors",
-    body: "Multiple plots across districts. One dashboard, one team, consistent reports for every property you hold.",
+    body: "Multiple plots across districts. One team, one point of contact, consistent reports for every property you hold.",
   },
 ];
 
@@ -131,8 +131,8 @@ export const services = [
 
 export const steps = [
   {
-    title: "Register your property",
-    body: "Add your plot or house details, survey number, location and documents in the customer portal.",
+    title: "Enquire and register your property",
+    body: "Send us your plot or house details, survey number, location and documents on WhatsApp, email or by phone, and our team opens your file.",
   },
   {
     title: "Choose your protection plan",
@@ -148,11 +148,47 @@ export const steps = [
   },
   {
     title: "Receive inspection reports",
-    body: "A branded report with findings, observations and evidence lands in your dashboard, email and WhatsApp.",
+    body: "A branded report with findings, observations and evidence reaches you on WhatsApp and email.",
   },
   {
     title: "Stay informed wherever you live",
-    body: "Track property health over time, raise maintenance requests and escalate incidents without flying down.",
+    body: "Follow property health from one report to the next, raise maintenance requests and escalate incidents without flying down.",
+  },
+];
+
+export type Mode = {
+  key: "enquire" | "register" | "subscribe";
+  step: string;
+  title: string;
+  text: string;
+  cta: string;
+  note: string;
+};
+
+export const modes: Mode[] = [
+  {
+    key: "enquire",
+    step: "01",
+    title: "Enquire",
+    text: "Tell us the property, your survey number and village, and what you are worried about. We will tell you honestly whether we can serve it now.",
+    cta: "Send an enquiry",
+    note: "No obligation. We reply in writing with what we can and cannot do.",
+  },
+  {
+    key: "register",
+    step: "02",
+    title: "Register your property",
+    text: "Send your plot or house details, survey number, location and documents on WhatsApp or email, and our team opens your file with baseline photographs.",
+    cta: "Register on WhatsApp",
+    note: "We confirm the file, the viewpoints and the first visit date before anyone goes.",
+  },
+  {
+    key: "subscribe",
+    step: "03",
+    title: "Subscribe to a plan",
+    text: "Choose Basic, Active or Premium Raksha. We send the payment link, confirm your inspection schedule and start the year of monitoring.",
+    cta: "See protection plans",
+    note: "Annual plans from ₹6,999, exclusive of GST.",
   },
 ];
 

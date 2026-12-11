@@ -1,10 +1,14 @@
 export const tagline = "Your Property. Our Responsibility. Your Peace of Mind.";
 
+const wa = "https://wa.me/919885623222?text=";
+
 export const contact = {
   phone: "+91 98856 23222",
   phoneHref: "tel:+919885623222",
-  whatsappHref:
-    "https://wa.me/919885623222?text=Hello%20Land%20Raksha%2C%20I%20would%20like%20to%20enquire%20about%20property%20monitoring.",
+  whatsappHref: `${wa}Hello%20Land%20Raksha%2C%20I%20would%20like%20to%20enquire%20about%20property%20monitoring.`,
+  whatsappEnquireHref: `${wa}Hello%20Land%20Raksha%2C%20I%20would%20like%20to%20enquire%20about%20property%20monitoring.`,
+  whatsappRegisterHref: `${wa}Hello%20Land%20Raksha%2C%20I%20would%20like%20to%20register%20my%20property.%20My%20survey%20number%2C%20village%20and%20property%20type%20are%3A`,
+  whatsappSubscribeHref: `${wa}Hello%20Land%20Raksha%2C%20I%20would%20like%20to%20subscribe%20to%20a%20protection%20plan.%20Please%20guide%20me.`,
   email: "care@landraksha.com",
   office: "Banjara Hills, Hyderabad, Telangana",
   hours: "Mon–Sat, 9:30 am – 6:30 pm",

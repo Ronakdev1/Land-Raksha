@@ -9,7 +9,7 @@ export function ServicesGrid() {
         <SectionHeading
           eyebrow="Our services"
           title="Four services, one accountable team."
-          text="Each service is delivered by our own verified field executives and documented in your portal, so nothing depends on a verbal update."
+          text="Each service is delivered by our own verified field executives and documented in your inspection report, so nothing depends on a verbal update."
           align="center"
         />
         <div className="mt-14 grid gap-5 md:grid-cols-2">
