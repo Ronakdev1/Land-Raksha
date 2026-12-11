@@ -1,13 +1,14 @@
 # Land Raksha roadmap
 
 ## Done
-- [x] Restyled to the Base44 reference: deep forest green + gold + cream, Fraunces + Manrope
-- [x] Rewrote copy and sections to match the reference (problem, solution, who we serve, services, process, plans, why, areas)
-- [x] Added Protection Plans page with the three annual plans and prices
-- [x] Added Areas We Serve page
-- [x] Updated navigation, footer and page metadata
-- [x] Added supporting photography (aerial layout, fenced farmland, field visit)
-- [x] Verified every page in the preview and checked the build log and linter
+- [x] Built the property monitoring site and matched the approved Base44 copy
+- [x] Added protection plans, supporting photography and page metadata
+- [x] Verified desktop and mobile layouts
+- [x] Removed the Areas We Serve page content, navigation item and home-page section
+- [x] Replaced the dark styling with a light sage and cream palette
+- [x] Changed the fonts to Outfit and DM Sans
+- [x] Set the phone and WhatsApp number to +91 98856 23222
+- [x] Added and tested WhatsApp click-to-chat with a pre-filled enquiry message
 
 ## Open
-- [ ] Real contact details from the owner (phone, email, office address) still placeholders
+- [ ] Real email address, office address and opening hours remain placeholders

@@ -7,7 +7,6 @@ import { ServicesGrid } from "../components/home/services-grid";
 import { Process } from "../components/home/process";
 import { PlanCards } from "../components/home/plan-cards";
 import { Reasons } from "../components/home/reasons";
-import { AreasGrid } from "../components/home/areas-grid";
 import { CtaBand } from "../components/home/cta-band";
 
 export const Route = createFileRoute("/")({
@@ -43,7 +42,6 @@ function Index() {
       <Process />
       <PlanCards />
       <Reasons />
-      <AreasGrid />
       <CtaBand />
     </>
   );

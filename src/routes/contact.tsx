@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "../components/page-intro";
 import { CtaBand } from "../components/home/cta-band";
 import { contact } from "../lib/site";
-import { areas } from "../lib/content";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -67,9 +66,6 @@ function Contact() {
               <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold">Office</p>
               <p className="mt-3 font-semibold">{contact.office}</p>
               <p className="mt-1 text-sm text-muted-foreground">{contact.hours}</p>
-              <p className="mt-4 text-sm text-muted-foreground">
-                Serving {areas.map((a) => a.name).join(", ")}.
-              </p>
             </div>
             <div className="rounded-2xl border border-border bg-secondary p-7">
               <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold">

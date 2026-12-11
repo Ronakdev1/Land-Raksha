@@ -8,7 +8,6 @@ const nav = [
   { to: "/services", label: "Our services" },
   { to: "/plans", label: "Protection plans" },
   { to: "/how-it-works", label: "How it works" },
-  { to: "/coverage", label: "Areas we serve" },
   { to: "/contact", label: "Contact us" },
 ] as const;
 
@@ -39,7 +38,7 @@ export function SiteHeader() {
         </nav>
         <Link
           to="/plans"
-          className="shrink-0 rounded-full bg-deep px-5 py-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-deep-foreground transition-colors hover:bg-forest"
+          className="shrink-0 rounded-full bg-primary px-5 py-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-primary-foreground transition-colors hover:bg-primary/90"
         >
           <span className="sm:hidden">Protect</span>
           <span className="hidden sm:inline">Protect your property</span>

@@ -7,7 +7,6 @@ export const siteRoutes = [
   "/services",
   "/plans",
   "/how-it-works",
-  "/coverage",
   "/contact",
 ] as const;
 

@@ -12,7 +12,7 @@ export const hero = {
 };
 
 export const stats = [
-  { value: "6", label: "Locations live across Telangana" },
+  { value: "6", label: "Checks in every property visit" },
   { value: "100%", label: "GPS-tagged inspection evidence" },
   { value: "3", label: "Annual protection plans" },
   { value: "24h", label: "Incident escalation window" },
@@ -254,18 +254,6 @@ export const reasons = [
     body: "Verified vendors for cleaning, fencing and repairs, always quoted and approved before work begins.",
   },
 ];
-
-export const areas = [
-  { name: "Hyderabad", body: "All zones including gated communities and open plots" },
-  { name: "Patancheru", body: "Industrial belt, plots and farm land" },
-  { name: "Shamshabad", body: "Airport corridor and surrounding villages" },
-  { name: "Medchal", body: "Northern growth corridor" },
-  { name: "Shadnagar", body: "Southern corridor and agricultural land" },
-  { name: "Sangareddy", body: "District headquarters and farm land" },
-];
-
-export const areasNote =
-  "Outside these areas? Write to us with your survey number and village. We assess new locations monthly and will tell you honestly whether we can serve the property now or when we expect to.";
 
 export const visitChecklist = [
   "Boundary stones and markers photographed from fixed viewpoints",
