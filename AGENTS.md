@@ -45,3 +45,7 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Project rules
+- Shared header/footer live in src/components/site-chrome.tsx and wrap <Outlet /> in __root.tsx. Why: one place for site navigation.
+- Contact details live only in src/lib/site.ts. Why: one place to swap demo details for real ones.
