@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.cta_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor clicked a call to action: enquire, register on WhatsApp, subscribe, a plan's Choose button, or the sample PDF.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "cta": {
+            "enum": [
+              "enquire",
+              "register",
+              "subscribe",
+              "plan",
+              "sample_pdf"
+            ],
+            "type": "string"
+          },
+          "plan": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "cta"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

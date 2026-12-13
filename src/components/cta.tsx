@@ -23,7 +23,12 @@ const variants = {
   deep: "bg-deep text-deep-foreground hover:bg-deep/90",
 } as const;
 
-type Common = { children: ReactNode; variant?: keyof typeof variants; className?: string };
+type Common = {
+  children: ReactNode;
+  variant?: keyof typeof variants;
+  className?: string;
+  onClick?: () => void;
+};
 
 export function CtaLink({
   children,
@@ -31,17 +36,18 @@ export function CtaLink({
   className = "",
   to,
   href,
+  onClick,
 }: Common & { to?: SiteRoute; href?: string }) {
   const classes = `${base} ${variants[variant]} ${className}`;
   if (to) {
     return (
-      <Link to={to} className={classes}>
+      <Link to={to} className={classes} onClick={onClick}>
         {children}
       </Link>
     );
   }
   return (
-    <a href={href} className={classes} target={href?.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
+    <a href={href} className={classes} target={href?.startsWith("http") ? "_blank" : undefined} rel="noreferrer" onClick={onClick}>
       {children}
     </a>
   );

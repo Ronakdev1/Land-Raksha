@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "../components/page-intro";
 import { Process } from "../components/home/process";
+import { SampleReport } from "../components/home/sample-report";
 import { Modes } from "../components/home/modes";
 import { CtaBand } from "../components/home/cta-band";
 import { solution } from "../lib/content";
@@ -50,6 +51,7 @@ function HowItWorks() {
         text="A short onboarding, then a predictable rhythm of visits and reports for the rest of the year."
       />
       <Process heading={false} />
+      <SampleReport />
       <Modes />
       <section className="bg-background">
         <div className="mx-auto max-w-7xl px-5 pt-12 pb-20">

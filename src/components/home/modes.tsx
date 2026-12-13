@@ -31,11 +31,21 @@ export function Modes({ heading = true }: { heading?: boolean }) {
                 <p className="mt-4 text-xs leading-relaxed text-muted-foreground/80">{m.note}</p>
                 <div className="mt-6">
                   {"to" in action ? (
-                    <CtaLink to={action.to} variant="deep" className="w-full">
+                    <CtaLink
+                      to={action.to}
+                      variant="deep"
+                      className="w-full"
+                      onClick={() => window.__lovableEvents?.track?.("project.cta_clicked", { cta: m.key })}
+                    >
                       {m.cta}
                     </CtaLink>
                   ) : (
-                    <CtaLink href={action.href} variant="deep" className="w-full">
+                    <CtaLink
+                      href={action.href}
+                      variant="deep"
+                      className="w-full"
+                      onClick={() => window.__lovableEvents?.track?.("project.cta_clicked", { cta: m.key })}
+                    >
                       {m.cta}
                     </CtaLink>
                   )}

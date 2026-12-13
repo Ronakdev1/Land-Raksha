@@ -61,6 +61,9 @@ export function PlanCards({ heading = true }: { heading?: boolean }) {
                 to="/contact"
                 variant={p.recommended ? "solid" : "outlineDark"}
                 className="mt-5 w-full"
+                onClick={() =>
+                  window.__lovableEvents?.track?.("project.cta_clicked", { cta: "plan", plan: p.name })
+                }
               >
                 Choose {p.name}
               </CtaLink>
