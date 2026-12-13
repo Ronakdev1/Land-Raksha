@@ -127,6 +127,12 @@ export const services = [
     body: "On-ground help for document collection, utility visits, surveyor accompaniment and site presence when you cannot be there.",
     points: ["Site presence", "Document collection", "Surveyor coordination"],
   },
+  {
+    id: "document-encumbrance-monitoring",
+    title: "Document & Encumbrance Monitoring",
+    body: "Keep your property documents organised and stay informed about entries in available encumbrance records. We share findings for your review, without treating an EC as a guarantee of clear title.",
+    points: ["Property document review and record keeping", "Bi-annual Encumbrance Certificate (EC) check", "New encumbrance entries flagged for owner review"],
+  },
 ];
 
 export const steps = [
@@ -233,6 +239,7 @@ export const plans: Plan[] = [
     features: [
       "12 physical inspections annually",
       "All Basic services",
+      "Bi-annual Encumbrance Certificate (EC) check",
       "Monthly property condition reporting",
       "Detailed surroundings observations",
       "Priority issue notifications",
@@ -253,6 +260,7 @@ export const plans: Plan[] = [
     features: [
       "24 physical inspections annually",
       "All Active services",
+      "Bi-annual Encumbrance Certificate (EC) check",
       "Two visits per month",
       "Priority field-team scheduling",
       "Detailed monthly property condition summaries",
@@ -290,6 +298,13 @@ export const reasons = [
     body: "Verified vendors for cleaning, fencing and repairs, always quoted and approved before work begins.",
   },
 ];
+
+export const founderNote = {
+  title: "Founder’s Note & Credentials",
+  quote: "Your property deserves consistent attention, even when you cannot be there. Our approach is simple: visit on schedule, document what we see, and keep you informed honestly. We believe peace of mind starts with clear communication and accountable local care.",
+  attribution: "Land Raksha · Founder’s message draft",
+  note: "Draft message — awaiting the founder’s approval and signature.",
+};
 
 export const visitChecklist = [
   "Boundary stones and markers photographed from fixed viewpoints",

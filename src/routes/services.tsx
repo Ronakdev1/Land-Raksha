@@ -10,13 +10,13 @@ export const Route = createFileRoute("/services")({
       {
         name: "description",
         content:
-          "Land monitoring, property monitoring, maintenance coordination and property assistance, delivered by verified field executives in Hyderabad and Telangana.",
+          "Land and property monitoring, maintenance coordination, property assistance, and document and encumbrance monitoring in Hyderabad and Telangana.",
       },
       { property: "og:title", content: "Our Services — Land Raksha" },
       {
         property: "og:description",
         content:
-          "Four services, one accountable team: scheduled inspections, documented reports and verified local coordination.",
+          "Five services, one accountable team: scheduled inspections, documented reports, encumbrance checks and verified local coordination.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -30,7 +30,7 @@ function Services() {
     <>
       <PageIntro
         eyebrow="Our services"
-        title="Four services, one accountable team."
+        title="Five services, one accountable team."
         text="Each service is delivered by our own verified field executives and documented in your inspection report, so nothing depends on a verbal update."
       />
       <section className="bg-background">

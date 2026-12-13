@@ -52,3 +52,4 @@ Common findings:
 - All marketing copy, plans, service areas and checklists live in src/lib/content.ts; page sections are components under src/components/home/ that take a `heading` flag. Why: one page can show a section once or twice without repeating its title.
 - Logo = cropped symbol image (src/assets/logo-symbol.png) on the left plus the name as live text, via LogoMark. Why: crisp, editable name next to the mark.
 - Scroll animations: ScrollReveal in __root.tsx tags section content and grid cards with data-reveal, rescanning main via MutationObserver on navigation; styles in styles.css. Why: one global effect for every page.
+- BusinessCredentials reads address and registration fields from src/lib/site.ts and is reused in the founder card and site footer. Why: both places must show identical business details without invented credentials.

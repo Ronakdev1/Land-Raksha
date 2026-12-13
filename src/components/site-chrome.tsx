@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { LogoMark } from "./logo";
+import { BusinessCredentials } from "./business-credentials";
 import { contact, tagline } from "../lib/site";
 
 const nav = [
@@ -103,6 +104,10 @@ export function SiteFooter() {
               Hyderabad and Telangana.
             </p>
           </div>
+        </div>
+        <div className="mt-10 border-t border-deep-foreground/12 pt-8 text-deep-foreground/75">
+          <p className="mb-5 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold">Business details</p>
+          <BusinessCredentials />
         </div>
       </div>
       <p className="border-t border-deep-foreground/12 py-5 text-center text-xs text-deep-foreground/50">

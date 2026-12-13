@@ -8,7 +8,7 @@ export function ServicesGrid() {
       <div className="mx-auto max-w-7xl px-5 py-20 md:py-24">
         <SectionHeading
           eyebrow="Our services"
-          title="Four services, one accountable team."
+          title="Five services, one accountable team."
           text="Each service is delivered by our own verified field executives and documented in your inspection report, so nothing depends on a verbal update."
           align="center"
         />
