@@ -44,7 +44,7 @@ function NavItems({ onNavigate }: { onNavigate?: () => void }) {
 function NavigationActions({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex items-center gap-2">
-      <CtaLink to="/contact" variant="deep" className="flex-1 px-4" onClick={onNavigate}>
+      <CtaLink to="/contact" variant="deep" className="flex-1 px-4" onClick={() => onNavigate?.()}>
         Protect My Property
       </CtaLink>
       <a
