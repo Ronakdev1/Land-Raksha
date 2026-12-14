@@ -1,9 +1,10 @@
 # Land Raksha roadmap
 
 ## Current request
-- [x] Add five representative owner testimonials above the founder’s note.
-- [x] Match the existing palette and include location, property and plan details.
-- [x] Check desktop/mobile presentation and lint.
+- [ ] Add the fixed desktop right-side menu and mobile navigation drawer.
+- [ ] Reorganise Home, About, Services, Plans, How It Works and Contact as requested.
+- [ ] Add service request actions, the plan comparison table and the property enquiry form.
+- [ ] Verify navigation, form delivery, responsive layouts, tests and lint.
 
 ## Waiting on the owner
 - [ ] Full Banjara Hills street address and PIN code.
