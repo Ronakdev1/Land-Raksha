@@ -299,6 +299,49 @@ export const reasons = [
   },
 ];
 
+export const testimonials = [
+  {
+    name: "Karthik R.",
+    location: "Fremont, California (USA)",
+    property: "Plot in Shadnagar",
+    plan: "Active Raksha",
+    quote:
+      "Living in the Bay Area, relying on relatives to check my plot felt uncomfortable. Land Raksha’s monthly GPS-tagged PDF reports and consistent photo angles give me complete peace of mind without having to fly down.",
+  },
+  {
+    name: "Meenakshi S.",
+    location: "Dubai (UAE)",
+    property: "Villa Plot in Mokila",
+    plan: "Premium Raksha",
+    quote:
+      "We noticed boundary stone shifting and heavy monsoon overgrowth on one of their scheduled visits. They sent a clear vendor quote, waited for my written approval, and shared before-and-after photos within 48 hours.",
+  },
+  {
+    name: "Sandeep Reddy",
+    location: "Bengaluru, Karnataka",
+    property: "Open Plot in Patancheru",
+    plan: "Active Raksha",
+    quote:
+      "Even though Bengaluru is a short flight away, work never lets me visit. Having bi-annual EC checks alongside physical inspections makes Land Raksha feel like a proper professional firm rather than a casual local agent.",
+  },
+  {
+    name: "Anitha Krishnan",
+    location: "Chennai, Tamil Nadu",
+    property: "Agricultural Land near Chevella",
+    plan: "Basic Raksha",
+    quote:
+      "What stood out was their honesty—they didn’t overpromise, they simply showed up on the exact scheduled date, walked the perimeter, and sent a structured report on WhatsApp and email.",
+  },
+  {
+    name: "Dr. Venkatesh Rao",
+    location: "Jubilee Hills, Hyderabad",
+    property: "Farmland in Medchal",
+    plan: "Active Raksha",
+    quote:
+      "I live in the city, yet driving 45 km every month to check on our land was impossible. Their field team handles routine checks reliably and flags any surrounding construction immediately.",
+  },
+];
+
 export const founderNote = {
   title: "Founder’s Note & Credentials",
   quote: "Your property deserves consistent attention, even when you cannot be there. Our approach is simple: visit on schedule, document what we see, and keep you informed honestly. We believe peace of mind starts with clear communication and accountable local care.",

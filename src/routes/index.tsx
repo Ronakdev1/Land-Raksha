@@ -11,6 +11,7 @@ import { PlanCards } from "../components/home/plan-cards";
 import { Reasons } from "../components/home/reasons";
 import { CtaBand } from "../components/home/cta-band";
 import { FounderNote } from "../components/home/founder-note";
+import { Testimonials } from "../components/home/testimonials";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -48,6 +49,7 @@ function Index() {
       <PlanCards />
       <Reasons />
       <CtaBand />
+      <Testimonials />
       <FounderNote />
     </>
   );
