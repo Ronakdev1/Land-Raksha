@@ -1,18 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageIntro } from "../components/page-intro";
 import { CtaBand } from "../components/home/cta-band";
+import { PropertyEnquiryForm } from "../components/property-enquiry-form";
 import { contact } from "../lib/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact us — Land Raksha" },
+      { title: "Contact Us — Land Raksha" },
       {
         name: "description",
         content:
           "Call, message on WhatsApp or email Land Raksha to arrange an inspection of your land or property in Hyderabad or Telangana.",
       },
-      { property: "og:title", content: "Contact us — Land Raksha" },
+      { property: "og:title", content: "Contact Us — Land Raksha" },
       {
         property: "og:description",
         content: "Tell us your survey number and village, and we will tell you honestly whether we can serve it now.",
@@ -25,9 +27,9 @@ export const Route = createFileRoute("/contact")({
 });
 
 const ways = [
-  { label: "Call us", value: contact.phone, href: contact.phoneHref },
-  { label: "WhatsApp", value: "Send us a message", href: contact.whatsappHref },
-  { label: "Email", value: contact.email, href: `mailto:${contact.email}` },
+  { label: "Call us", value: contact.phone, href: contact.phoneHref, icon: Phone },
+  { label: "WhatsApp", value: "Send us a message", href: contact.whatsappHref, icon: MessageCircle },
+  { label: "Email", value: contact.email, href: `mailto:${contact.email}`, icon: Mail },
 ];
 
 const details = [
@@ -48,37 +50,43 @@ function Contact() {
       <section className="bg-background">
         <div className="mx-auto max-w-7xl px-5 pt-12 pb-20">
           <div className="grid gap-5 md:grid-cols-3">
-            {ways.map((w) => (
+            {ways.map((way) => (
               <a
-                key={w.label}
-                href={w.href}
-                target={w.label === "WhatsApp" ? "_blank" : undefined}
+                key={way.label}
+                href={way.href}
+                target={way.label === "WhatsApp" ? "_blank" : undefined}
                 rel="noreferrer"
                 className="rounded-2xl border border-border bg-card p-7 transition-colors hover:border-gold"
               >
-                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold">{w.label}</p>
-                <p className="mt-3 text-lg font-semibold break-words">{w.value}</p>
+                <way.icon aria-hidden="true" className="h-5 w-5 text-gold" />
+                <p className="mt-4 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold">{way.label}</p>
+                <p className="mt-3 break-words text-lg font-semibold">{way.value}</p>
               </a>
             ))}
           </div>
-          <div className="mt-5 grid gap-5 md:grid-cols-2">
-            <div className="rounded-2xl border border-border bg-secondary p-7">
-              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold">Office</p>
-              <p className="mt-3 font-semibold">{contact.office}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{contact.hours}</p>
-            </div>
-            <div className="rounded-2xl border border-border bg-secondary p-7">
-              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold">
-                Have this ready when you write
-              </p>
-              <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-                {details.map((d) => (
-                  <li key={d} className="flex items-start gap-3">
-                    <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold" />
-                    {d}
-                  </li>
-                ))}
-              </ul>
+          <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-start">
+            <PropertyEnquiryForm />
+            <div className="grid gap-5">
+              <div className="rounded-2xl border border-border bg-secondary p-7">
+                <MapPin aria-hidden="true" className="h-5 w-5 text-gold" />
+                <p className="mt-4 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold">Banjara Hills office</p>
+                <p className="mt-3 text-sm leading-relaxed">{contact.streetAddress}</p>
+                <p className="mt-5 flex items-start gap-2 text-sm text-muted-foreground">
+                  <Clock aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+                  {contact.hours}
+                </p>
+              </div>
+              <div className="rounded-2xl border border-border bg-secondary p-7">
+                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold">Have this ready when you write</p>
+                <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+                  {details.map((detail) => (
+                    <li key={detail} className="flex items-start gap-3">
+                      <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold" />
+                      {detail}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </div>

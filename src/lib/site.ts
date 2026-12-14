@@ -2,6 +2,10 @@ export const tagline = "Your Property. Our Responsibility. Your Peace of Mind.";
 
 const wa = "https://wa.me/919885623222?text=";
 
+export function whatsappMessageHref(message: string) {
+  return `${wa}${encodeURIComponent(message)}`;
+}
+
 export const contact = {
   phone: "+91 98856 23222",
   phoneHref: "tel:+919885623222",

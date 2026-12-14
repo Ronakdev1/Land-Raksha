@@ -1,0 +1,120 @@
+import { useServerFn } from "@tanstack/react-start";
+import { Send } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { submitPropertyEnquiry } from "../lib/enquiries.functions";
+import { enquirySchema, propertyTypes, type PropertyEnquiryInput } from "../lib/enquiry-schema";
+import { whatsappMessageHref } from "../lib/site";
+
+const fieldClass = "mt-2 w-full rounded-xl border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-forest focus:ring-2 focus:ring-ring/20";
+
+function whatsappMessage(data: PropertyEnquiryInput) {
+  return [
+    "Hello Land Raksha, I would like to enquire about property monitoring.",
+    "",
+    `Name: ${data.name}`,
+    `Phone / WhatsApp: ${data.phone}`,
+    `City / Country: ${data.cityCountry}`,
+    `Property location / Mandal: ${data.propertyLocation}`,
+    `Property type: ${data.propertyType}`,
+    `Message: ${data.message}`,
+  ].join("\n");
+}
+
+export function PropertyEnquiryForm() {
+  const submitEnquiry = useServerFn(submitPropertyEnquiry);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const values = new FormData(form);
+    const parsed = enquirySchema.safeParse({
+      name: values.get("name"),
+      phone: values.get("phone"),
+      cityCountry: values.get("cityCountry"),
+      propertyLocation: values.get("propertyLocation"),
+      propertyType: values.get("propertyType"),
+      message: values.get("message"),
+      trap: values.get("trap") ?? "",
+    });
+
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message ?? "Please check the enquiry details.");
+      return;
+    }
+
+    setError("");
+    setSubmitting(true);
+    try {
+      const result = await submitEnquiry({ data: parsed.data });
+      if (!result.ok) {
+        setError(result.message);
+        return;
+      }
+      window.__lovableEvents?.track?.("project.cta_clicked", { cta: "enquire" });
+      form.reset();
+      window.location.assign(whatsappMessageHref(whatsappMessage(parsed.data)));
+    } catch {
+      setError("We could not save your enquiry. Please try again or use the direct WhatsApp link.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="rounded-3xl border border-border bg-card p-7 md:p-9" noValidate>
+      <div>
+        <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold">Property enquiry</p>
+        <h2 className="mt-3 font-serif text-2xl">Tell us about your property.</h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          Your enquiry is saved securely, then WhatsApp opens with these details ready to send.
+        </p>
+      </div>
+      <div className="mt-7 grid gap-5 sm:grid-cols-2">
+        <label className="text-sm font-medium">
+          Name
+          <input name="name" type="text" autoComplete="name" maxLength={100} required className={fieldClass} placeholder="Your full name" />
+        </label>
+        <label className="text-sm font-medium">
+          Phone / WhatsApp
+          <input name="phone" type="tel" autoComplete="tel" maxLength={30} required className={fieldClass} placeholder="+91 98765 43210" />
+        </label>
+        <label className="text-sm font-medium">
+          City / Country
+          <input name="cityCountry" type="text" autoComplete="country-name" maxLength={120} required className={fieldClass} placeholder="Dubai, UAE" />
+        </label>
+        <label className="text-sm font-medium">
+          Property Location / Mandal
+          <input name="propertyLocation" type="text" maxLength={200} required className={fieldClass} placeholder="Shadnagar" />
+        </label>
+        <label className="text-sm font-medium sm:col-span-2">
+          Property Type
+          <select name="propertyType" required defaultValue="" className={fieldClass}>
+            <option value="" disabled>Choose a property type</option>
+            {propertyTypes.map((type) => <option key={type} value={type}>{type}</option>)}
+          </select>
+        </label>
+        <label className="text-sm font-medium sm:col-span-2">
+          Message
+          <textarea name="message" rows={5} maxLength={1500} required className={fieldClass} placeholder="Share the survey number if available, and tell us what you need help with." />
+        </label>
+      </div>
+      <div className="hidden" aria-hidden="true">
+        <label>
+          Leave this field empty
+          <input name="trap" type="text" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+      {error ? <p role="alert" className="mt-5 rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive">{error}</p> : null}
+      <button
+        type="submit"
+        disabled={submitting}
+        className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-deep px-6 py-3 text-sm font-semibold text-deep-foreground transition-colors hover:bg-deep/90 disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        <Send aria-hidden="true" className="h-4 w-4" />
+        {submitting ? "Saving your enquiry…" : "Save & Continue to WhatsApp"}
+      </button>
+    </form>
+  );
+}

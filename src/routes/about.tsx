@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "../components/page-intro";
+import { Audiences } from "../components/home/audiences";
 import { Reasons } from "../components/home/reasons";
+import { Testimonials } from "../components/home/testimonials";
+import { FounderNote } from "../components/home/founder-note";
 import { CtaBand } from "../components/home/cta-band";
 import { solution } from "../lib/content";
 import fieldImg from "../assets/field-visit.jpg";
@@ -8,13 +11,13 @@ import fieldImg from "../assets/field-visit.jpg";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About us — Land Raksha" },
+      { title: "About Us — Land Raksha" },
       {
         name: "description",
         content:
           "Land Raksha is a documented land and property monitoring service for owners who cannot be on site, across Hyderabad and Telangana.",
       },
-      { property: "og:title", content: "About us — Land Raksha" },
+      { property: "og:title", content: "About Us — Land Raksha" },
       {
         property: "og:description",
         content: "Not a security agency and not a broker: scheduled visits, fixed viewpoints, honest reports.",
@@ -69,17 +72,20 @@ function About() {
             />
           </div>
           <div className="mt-16 grid gap-5 md:grid-cols-3">
-            {values.map((v) => (
-              <div key={v.title} className="rounded-2xl border border-border bg-card p-7">
+            {values.map((value) => (
+              <div key={value.title} className="rounded-2xl border border-border bg-card p-7">
                 <span aria-hidden="true" className="block h-px w-8 bg-gold/70" />
-                <h2 className="mt-4 text-lg font-semibold">{v.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{v.body}</p>
+                <h2 className="mt-4 text-lg font-semibold">{value.title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{value.body}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
+      <Audiences />
       <Reasons />
+      <Testimonials />
+      <FounderNote />
       <CtaBand />
     </>
   );

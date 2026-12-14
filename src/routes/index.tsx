@@ -2,16 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "../components/home/hero";
 import { Problem } from "../components/home/problem";
 import { Solution } from "../components/home/solution";
-import { Audiences } from "../components/home/audiences";
-import { ServicesGrid } from "../components/home/services-grid";
-import { Process } from "../components/home/process";
 import { SampleReport } from "../components/home/sample-report";
-import { Modes } from "../components/home/modes";
-import { PlanCards } from "../components/home/plan-cards";
-import { Reasons } from "../components/home/reasons";
 import { CtaBand } from "../components/home/cta-band";
-import { FounderNote } from "../components/home/founder-note";
-import { Testimonials } from "../components/home/testimonials";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -41,16 +33,8 @@ function Index() {
       <Hero />
       <Problem />
       <Solution />
-      <Audiences />
-      <ServicesGrid />
-      <Process />
       <SampleReport />
-      <Modes />
-      <PlanCards />
-      <Reasons />
       <CtaBand />
-      <Testimonials />
-      <FounderNote />
     </>
   );
 }

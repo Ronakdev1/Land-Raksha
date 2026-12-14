@@ -1,56 +1,150 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { Menu, MessageCircle, X } from "lucide-react";
+import { useEffect, useState } from "react";
 import { LogoMark } from "./logo";
 import { BusinessCredentials } from "./business-credentials";
+import { CtaLink } from "./cta";
 import { contact, tagline } from "../lib/site";
 
 const nav = [
   { to: "/", label: "Home" },
-  { to: "/about", label: "About us" },
-  { to: "/services", label: "Our services" },
-  { to: "/plans", label: "Protection plans" },
-  { to: "/how-it-works", label: "How it works" },
-  { to: "/contact", label: "Contact us" },
+  { to: "/about", label: "About Us" },
+  { to: "/services", label: "Our Services" },
+  { to: "/plans", label: "Protection Plans" },
+  { to: "/how-it-works", label: "How It Works" },
+  { to: "/contact", label: "Contact Us" },
 ] as const;
 
-export function SiteHeader() {
+function NavItems({ onNavigate }: { onNavigate?: () => void }) {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-background/92 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
-        <Link to="/" className="flex shrink-0 items-center gap-2.5">
-          <LogoMark size="h-8" textClass="text-2xl" />
+    <nav aria-label="Main navigation" className="grid gap-1.5">
+      {nav.map((item) => {
+        const active = pathname === item.to;
+        return (
+          <Link
+            key={item.to}
+            to={item.to}
+            onClick={onNavigate}
+            activeOptions={{ exact: true }}
+            className={`relative flex items-center rounded-xl px-4 py-3 text-sm transition-colors ${
+              active ? "bg-secondary font-semibold text-foreground" : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
+            }`}
+          >
+            {active ? <span aria-hidden="true" className="absolute left-0 h-6 w-0.5 rounded-full bg-gold" /> : null}
+            {item.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+function NavigationActions({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <div className="flex items-center gap-2">
+      <CtaLink to="/contact" variant="deep" className="flex-1 px-4" onClick={onNavigate}>
+        Protect My Property
+      </CtaLink>
+      <a
+        href={contact.whatsappHref}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Chat with Land Raksha on WhatsApp"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-gold hover:bg-secondary"
+      >
+        <MessageCircle aria-hidden="true" className="h-5 w-5" />
+      </a>
+    </div>
+  );
+}
+
+export function SiteHeader() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const open = openPath === pathname;
+
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenPath(null);
+    };
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [open]);
+
+  return (
+    <>
+      <aside className="fixed right-0 top-0 z-40 hidden h-screen w-[220px] flex-col border-l border-border bg-background/95 px-4 py-6 shadow-sm backdrop-blur lg:flex">
+        <Link to="/" className="mb-9 block px-2" aria-label="Land Raksha home">
+          <LogoMark size="h-8" textClass="text-xl" />
         </Link>
-        <nav className="hidden items-center gap-6 text-[0.7rem] font-semibold uppercase tracking-[0.14em] xl:flex">
-          {nav.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              className="text-muted-foreground underline-offset-8 transition-colors hover:text-foreground hover:underline"
-              activeProps={{ className: "text-foreground underline decoration-gold decoration-2 underline-offset-8" }}
-            >
-              {n.label}
-            </Link>
-          ))}
-        </nav>
-      </div>
-      <div className="relative xl:hidden">
-        <nav className="flex gap-5 overflow-x-auto border-t border-border px-5 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em]">
-          {nav.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              className="shrink-0 text-muted-foreground"
-              activeProps={{ className: "text-foreground" }}
-            >
-              {n.label}
-            </Link>
-          ))}
-        </nav>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-background to-transparent"
-        />
-      </div>
-    </header>
+        <NavItems />
+        <div className="mt-auto pt-8">
+          <p className="mb-4 px-2 text-xs leading-relaxed text-muted-foreground">Your trusted local eyes on the ground.</p>
+          <NavigationActions />
+        </div>
+      </aside>
+
+      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur lg:hidden">
+        <div className="flex items-center justify-between gap-4 px-5 py-3">
+          <Link to="/" aria-label="Land Raksha home">
+            <LogoMark size="h-8" textClass="text-2xl" />
+          </Link>
+          <button
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            onClick={() => setOpenPath(pathname)}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-foreground"
+          >
+            <Menu aria-hidden="true" className="h-5 w-5" />
+          </button>
+        </div>
+      </header>
+
+      {open ? (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            onClick={() => setOpenPath(null)}
+            className="absolute inset-0 bg-foreground/25 backdrop-blur-sm"
+          />
+          <aside
+            id="mobile-navigation"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navigation menu"
+            className="relative ml-auto flex h-full w-[min(86vw,320px)] flex-col border-l border-border bg-background p-5 shadow-xl animate-in slide-in-from-right duration-200"
+          >
+            <div className="mb-8 flex items-center justify-between gap-3">
+              <LogoMark size="h-8" textClass="text-2xl" />
+              <button
+                type="button"
+                autoFocus
+                aria-label="Close navigation menu"
+                onClick={() => setOpenPath(null)}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card"
+              >
+                <X aria-hidden="true" className="h-5 w-5" />
+              </button>
+            </div>
+            <NavItems onNavigate={() => setOpenPath(null)} />
+            <div className="mt-auto pt-8">
+              <NavigationActions onNavigate={() => setOpenPath(null)} />
+            </div>
+          </aside>
+        </div>
+      ) : null}
+    </>
   );
 }
 
@@ -66,10 +160,10 @@ export function SiteFooter() {
           <div className="text-sm">
             <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold">Pages</p>
             <ul className="mt-4 space-y-2 text-deep-foreground/75">
-              {nav.map((n) => (
-                <li key={n.to}>
-                  <Link to={n.to} className="hover:text-deep-foreground hover:underline">
-                    {n.label}
+              {nav.map((item) => (
+                <li key={item.to}>
+                  <Link to={item.to} className="hover:text-deep-foreground hover:underline">
+                    {item.label}
                   </Link>
                 </li>
               ))}

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "../components/page-intro";
 import { PlanCards } from "../components/home/plan-cards";
+import { PlanComparison } from "../components/home/plan-comparison";
 import { CtaBand } from "../components/home/cta-band";
 import { contact } from "../lib/site";
 
@@ -49,14 +50,15 @@ function Plans() {
         text="One annual subscription per property. Every plan includes a fixed number of physical inspections, reports and evidence you can rely on."
       />
       <PlanCards heading={false} />
+      <PlanComparison />
       <section className="bg-secondary">
         <div className="mx-auto max-w-7xl px-5 pt-12 pb-20">
           <div className="grid gap-5 md:grid-cols-3">
-            {terms.map((t) => (
-              <div key={t.title} className="rounded-2xl border border-border bg-card p-7">
+            {terms.map((term) => (
+              <div key={term.title} className="rounded-2xl border border-border bg-card p-7">
                 <span aria-hidden="true" className="block h-px w-8 bg-gold/70" />
-                <h2 className="mt-4 text-lg font-semibold">{t.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t.body}</p>
+                <h2 className="mt-4 text-lg font-semibold">{term.title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{term.body}</p>
               </div>
             ))}
           </div>

@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "../components/page-intro";
 import { Process } from "../components/home/process";
-import { SampleReport } from "../components/home/sample-report";
 import { Modes } from "../components/home/modes";
 import { CtaBand } from "../components/home/cta-band";
 import { solution } from "../lib/content";
@@ -9,13 +8,13 @@ import { solution } from "../lib/content";
 export const Route = createFileRoute("/how-it-works")({
   head: () => ({
     meta: [
-      { title: "How it works — Land Raksha" },
+      { title: "How It Works — Land Raksha" },
       {
         name: "description",
         content:
           "Six steps from registering your property to receiving GPS-tagged inspection reports: register, choose a plan, onboard, visits, reports, oversight.",
       },
-      { property: "og:title", content: "How it works — Land Raksha" },
+      { property: "og:title", content: "How It Works — Land Raksha" },
       {
         property: "og:description",
         content: "A short onboarding, then a predictable rhythm of visits and reports for the rest of the year.",
@@ -51,7 +50,6 @@ function HowItWorks() {
         text="A short onboarding, then a predictable rhythm of visits and reports for the rest of the year."
       />
       <Process heading={false} />
-      <SampleReport />
       <Modes />
       <section className="bg-background">
         <div className="mx-auto max-w-7xl px-5 pt-12 pb-20">
@@ -65,10 +63,10 @@ function HowItWorks() {
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{solution.text}</p>
             </div>
             <div className="grid gap-5">
-              {promises.map((p) => (
-                <div key={p.title} className="rounded-2xl border border-border bg-card p-7">
-                  <h3 className="text-lg font-semibold">{p.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
+              {promises.map((promise) => (
+                <div key={promise.title} className="rounded-2xl border border-border bg-card p-7">
+                  <h3 className="text-lg font-semibold">{promise.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{promise.body}</p>
                 </div>
               ))}
             </div>

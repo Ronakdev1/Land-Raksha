@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "../components/page-intro";
-import { services, visitChecklist } from "../lib/content";
+import { ServicesGrid } from "../components/home/services-grid";
 import { CtaBand } from "../components/home/cta-band";
+import { visitChecklist } from "../lib/content";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -33,29 +34,7 @@ function Services() {
         title="Five services, one accountable team."
         text="Each service is delivered by our own verified field executives and documented in your inspection report, so nothing depends on a verbal update."
       />
-      <section className="bg-background">
-        <div className="mx-auto max-w-7xl px-5 pt-12 pb-20">
-          <div className="grid gap-5 md:grid-cols-2">
-            {services.map((s, i) => (
-              <div key={s.id} className="rounded-3xl border border-border bg-card p-8 md:p-10">
-                <div className="flex items-start justify-between gap-6">
-                  <h2 className="font-serif text-2xl">{s.title}</h2>
-                  <span className="font-serif text-2xl text-gold/70">{String(i + 1).padStart(2, "0")}</span>
-                </div>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
-                <ul className="mt-6 space-y-2 border-t border-border pt-5 text-sm">
-                  {s.points.map((p) => (
-                    <li key={p} className="flex items-start gap-3">
-                      <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold" />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServicesGrid heading={false} requestLinks />
       <section className="bg-secondary">
         <div className="mx-auto max-w-7xl px-5 pt-12 pb-20">
           <div className="grid gap-10 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-start">
@@ -70,9 +49,9 @@ function Services() {
               </p>
             </div>
             <ul className="grid gap-3 sm:grid-cols-2">
-              {visitChecklist.map((c) => (
-                <li key={c} className="rounded-2xl border border-border bg-card p-5 text-sm leading-relaxed">
-                  {c}
+              {visitChecklist.map((item) => (
+                <li key={item} className="rounded-2xl border border-border bg-card p-5 text-sm leading-relaxed">
+                  {item}
                 </li>
               ))}
             </ul>
