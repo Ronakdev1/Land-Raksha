@@ -140,7 +140,6 @@ export function SiteFooter() {
                   {contact.email}
                 </a>
               </li>
-              <li>{contact.office}</li>
               <li>{contact.hours}</li>
             </ul>
           </div>
