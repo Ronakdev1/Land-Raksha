@@ -4,7 +4,6 @@ import { Audiences } from "../components/home/audiences";
 import { Reasons } from "../components/home/reasons";
 import { Testimonials } from "../components/home/testimonials";
 import { FounderNote } from "../components/home/founder-note";
-import { CtaBand } from "../components/home/cta-band";
 import { solution } from "../lib/content";
 import fieldImg from "../assets/field-visit.jpg";
 
@@ -86,7 +85,6 @@ function About() {
       <Reasons />
       <Testimonials />
       <FounderNote />
-      <CtaBand />
     </>
   );
 }

@@ -1,5 +1,4 @@
 import { founderNote } from "../../lib/content";
-import { BusinessCredentials } from "../business-credentials";
 import { Eyebrow } from "../eyebrow";
 
 export function FounderNote() {
@@ -14,9 +13,6 @@ export function FounderNote() {
             <footer className="mt-6 text-sm font-semibold text-foreground">{founderNote.attribution}</footer>
           </blockquote>
           <p className="mt-4 text-xs text-muted-foreground">{founderNote.note}</p>
-          <div className="mt-10 border-t border-border pt-7 text-muted-foreground">
-            <BusinessCredentials />
-          </div>
         </div>
       </div>
     </section>

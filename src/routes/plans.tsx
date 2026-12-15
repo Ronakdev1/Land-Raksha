@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "../components/page-intro";
 import { PlanCards } from "../components/home/plan-cards";
 import { PlanComparison } from "../components/home/plan-comparison";
-import { CtaBand } from "../components/home/cta-band";
 import { contact } from "../lib/site";
 
 export const Route = createFileRoute("/plans")({
@@ -71,7 +70,6 @@ function Plans() {
           </p>
         </div>
       </section>
-      <CtaBand />
     </>
   );
 }

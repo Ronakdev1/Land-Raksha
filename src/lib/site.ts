@@ -1,5 +1,3 @@
-export const tagline = "Your Property. Our Responsibility. Your Peace of Mind.";
-
 const wa = "https://wa.me/919885623222?text=";
 
 export function whatsappMessageHref(message: string) {
@@ -15,8 +13,5 @@ export const contact = {
   whatsappSubscribeHref: `${wa}Hello%20Land%20Raksha%2C%20I%20would%20like%20to%20subscribe%20to%20a%20protection%20plan.%20Please%20guide%20me.`,
   email: "care@landraksha.com",
   office: "Banjara Hills, Hyderabad, Telangana",
-  streetAddress: "[Building / door number, road name and PIN code to be supplied], Banjara Hills, Hyderabad, Telangana",
-  companyRegistration: "[Company registration number to be supplied]",
-  gstin: "[GSTIN to be supplied]",
   hours: "Mon–Sat, 9:30 am – 6:30 pm",
 };

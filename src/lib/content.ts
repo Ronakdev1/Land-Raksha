@@ -1,7 +1,5 @@
 // Site content for Land Raksha. Wording follows the owner's approved copy.
 
-export const tagline = "Your Property. Our Responsibility. Your Peace of Mind.";
-
 export const hero = {
   eyebrow: "Land & Property Monitoring · Hyderabad & Telangana",
   titleLead: "Own property in Hyderabad?",
@@ -343,7 +341,7 @@ export const testimonials = [
 ];
 
 export const founderNote = {
-  title: "Founder’s Note & Credentials",
+  title: "Founder’s Note",
   quote: "Your property deserves consistent attention, even when you cannot be there. Our approach is simple: visit on schedule, document what we see, and keep you informed honestly. We believe peace of mind starts with clear communication and accountable local care.",
   attribution: "Land Raksha · Founder’s message draft",
   note: "Draft message — awaiting the founder’s approval and signature.",

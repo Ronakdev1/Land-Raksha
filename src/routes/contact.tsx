@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageIntro } from "../components/page-intro";
-import { CtaBand } from "../components/home/cta-band";
 import { PropertyEnquiryForm } from "../components/property-enquiry-form";
 import { contact } from "../lib/site";
 
@@ -70,7 +69,7 @@ function Contact() {
               <div className="rounded-2xl border border-border bg-secondary p-7">
                 <MapPin aria-hidden="true" className="h-5 w-5 text-gold" />
                 <p className="mt-4 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold">Banjara Hills office</p>
-                <p className="mt-3 text-sm leading-relaxed">{contact.streetAddress}</p>
+                <p className="mt-3 text-sm leading-relaxed">{contact.office}</p>
                 <p className="mt-5 flex items-start gap-2 text-sm text-muted-foreground">
                   <Clock aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
                   {contact.hours}
@@ -91,7 +90,6 @@ function Contact() {
           </div>
         </div>
       </section>
-      <CtaBand title="Your land is valuable. Make sure it is looked after." cta={false} />
     </>
   );
 }

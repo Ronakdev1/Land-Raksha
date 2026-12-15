@@ -11,32 +11,45 @@ export function ScrollReveal() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const seen = new WeakSet<Element>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const el = entry.target;
-          if (!(el instanceof HTMLElement)) continue;
-          el.dataset["reveal"] = entry.isIntersecting ? "in" : entry.boundingClientRect.top > 0 ? "below" : "above";
-        }
-      },
-      { threshold: 0.12 },
-    );
+    const delays = new WeakMap<Element, number>();
+    let observer: IntersectionObserver | undefined;
+    let mutations: MutationObserver | undefined;
+
     const scan = () => {
+      if (!observer) return;
       const items = document.querySelectorAll<HTMLElement>(SELECTOR);
       for (const [i, el] of items.entries()) {
         if (seen.has(el)) continue;
         seen.add(el);
-        el.style.setProperty("--reveal-delay", `${(i % 4) * 70}ms`);
+        delays.set(el, (i % 4) * 70);
         observer.observe(el);
       }
     };
-    scan();
-    const main = document.querySelector("main");
-    const mutations = new MutationObserver(scan);
-    if (main) mutations.observe(main, { childList: true, subtree: true });
+
+    const start = () => {
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const el = entry.target;
+            if (!(el instanceof HTMLElement)) continue;
+            el.style.setProperty("--reveal-delay", `${delays.get(el) ?? 0}ms`);
+            el.dataset["reveal"] = entry.isIntersecting ? "in" : entry.boundingClientRect.top > 0 ? "below" : "above";
+          }
+        },
+        { threshold: 0.12 },
+      );
+      scan();
+      const main = document.querySelector("main");
+      mutations = new MutationObserver(scan);
+      if (main) mutations.observe(main, { childList: true, subtree: true });
+    };
+
+    // Do not mutate streamed route markup while React is still hydrating it.
+    const timeout = window.setTimeout(start, 0);
     return () => {
-      mutations.disconnect();
-      observer.disconnect();
+      window.clearTimeout(timeout);
+      mutations?.disconnect();
+      observer?.disconnect();
     };
   }, [pathname]);
 

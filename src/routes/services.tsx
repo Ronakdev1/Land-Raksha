@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "../components/page-intro";
 import { ServicesGrid } from "../components/home/services-grid";
-import { CtaBand } from "../components/home/cta-band";
 import { visitChecklist } from "../lib/content";
 
 export const Route = createFileRoute("/services")({
@@ -58,7 +57,6 @@ function Services() {
           </div>
         </div>
       </section>
-      <CtaBand title="Not sure which service your property needs?" />
     </>
   );
 }

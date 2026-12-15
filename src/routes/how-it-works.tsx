@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "../components/page-intro";
 import { Process } from "../components/home/process";
 import { Modes } from "../components/home/modes";
-import { CtaBand } from "../components/home/cta-band";
 import { solution } from "../lib/content";
 
 export const Route = createFileRoute("/how-it-works")({
@@ -73,7 +72,6 @@ function HowItWorks() {
           </div>
         </div>
       </section>
-      <CtaBand title="Ready to put your property on a schedule?" />
     </>
   );
 }

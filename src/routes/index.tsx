@@ -3,7 +3,6 @@ import { Hero } from "../components/home/hero";
 import { Problem } from "../components/home/problem";
 import { Solution } from "../components/home/solution";
 import { SampleReport } from "../components/home/sample-report";
-import { CtaBand } from "../components/home/cta-band";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,7 +33,6 @@ function Index() {
       <Problem />
       <Solution />
       <SampleReport />
-      <CtaBand />
     </>
   );
 }
