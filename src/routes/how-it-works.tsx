@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "../components/page-intro";
 import { Process } from "../components/home/process";
-import { Modes } from "../components/home/modes";
+import { Faq } from "../components/home/faq";
 import { solution } from "../lib/content";
 
 export const Route = createFileRoute("/how-it-works")({
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/how-it-works")({
       {
         name: "description",
         content:
-          "Six steps from registering your property to receiving GPS-tagged inspection reports: register, choose a plan, onboard, visits, reports, oversight.",
+          "Six simple steps: contact us, share property details, arrange a site visit, choose a plan, onboard, and receive scheduled inspections and reports.",
       },
       { property: "og:title", content: "How It Works — Land Raksha" },
       {
@@ -45,11 +45,10 @@ function HowItWorks() {
     <>
       <PageIntro
         eyebrow="How it works"
-        title="From registration to your first report."
+        title="From your first call to your first report."
         text="A short onboarding, then a predictable rhythm of visits and reports for the rest of the year."
       />
       <Process heading={false} />
-      <Modes />
       <section className="bg-background">
         <div className="mx-auto max-w-7xl px-5 pt-12 pb-20">
           <div className="grid gap-10 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-start">
@@ -72,6 +71,7 @@ function HowItWorks() {
           </div>
         </div>
       </section>
+      <Faq />
     </>
   );
 }

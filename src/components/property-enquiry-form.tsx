@@ -1,5 +1,5 @@
 import { useServerFn } from "@tanstack/react-start";
-import { Send } from "lucide-react";
+import { CheckCircle2, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { submitPropertyEnquiry } from "../lib/enquiries.functions";
 import { enquirySchema, propertyTypes, type PropertyEnquiryInput } from "../lib/enquiry-schema";
@@ -24,6 +24,7 @@ export function PropertyEnquiryForm() {
   const submitEnquiry = useServerFn(submitPropertyEnquiry);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [sentHref, setSentHref] = useState("");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -54,12 +55,33 @@ export function PropertyEnquiryForm() {
       }
       window.__lovableEvents?.track?.("project.cta_clicked", { cta: "enquire" });
       form.reset();
-      window.location.assign(whatsappMessageHref(whatsappMessage(parsed.data)));
+      setSentHref(whatsappMessageHref(whatsappMessage(parsed.data)));
     } catch {
       setError("We could not save your enquiry. Please try again or use the direct WhatsApp link.");
     } finally {
       setSubmitting(false);
     }
+  }
+
+  if (sentHref) {
+    return (
+      <div role="status" className="rounded-3xl border border-border bg-card p-7 md:p-9">
+        <CheckCircle2 aria-hidden="true" className="h-8 w-8 text-forest" />
+        <h2 className="mt-4 font-serif text-2xl">Thank you — your enquiry has been received.</h2>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          Our team will get back to you soon. For a faster reply, you can also send the same details on WhatsApp.
+        </p>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <a href={sentHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-deep px-6 py-3 text-sm font-semibold text-deep-foreground hover:bg-deep/90">
+            <Send aria-hidden="true" className="h-4 w-4" />
+            Send details on WhatsApp
+          </a>
+          <button type="button" onClick={() => setSentHref("")} className="rounded-full border border-border px-6 py-3 text-sm font-semibold hover:bg-secondary">
+            Send another enquiry
+          </button>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -68,7 +90,7 @@ export function PropertyEnquiryForm() {
         <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold">Property enquiry</p>
         <h2 className="mt-3 font-serif text-2xl">Tell us about your property.</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Your enquiry is saved securely, then WhatsApp opens with these details ready to send.
+          Your details are kept private and seen only by our team. You will see a confirmation once your enquiry is received.
         </p>
       </div>
       <div className="mt-7 grid gap-5 sm:grid-cols-2">
@@ -113,7 +135,7 @@ export function PropertyEnquiryForm() {
         className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-deep px-6 py-3 text-sm font-semibold text-deep-foreground transition-colors hover:bg-deep/90 disabled:cursor-not-allowed disabled:opacity-60"
       >
         <Send aria-hidden="true" className="h-4 w-4" />
-        {submitting ? "Saving your enquiry…" : "Save & Continue to WhatsApp"}
+        {submitting ? "Sending…" : "Send enquiry"}
       </button>
     </form>
   );

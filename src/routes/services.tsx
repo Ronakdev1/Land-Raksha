@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "../components/page-intro";
 import { ServicesGrid } from "../components/home/services-grid";
-import { visitChecklist } from "../lib/content";
+import { services, visitChecklist } from "../lib/content";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/services")({
       {
         property: "og:description",
         content:
-          "Five services, one accountable team: scheduled inspections, documented reports, encumbrance checks and verified local coordination.",
+          "Scheduled land and property monitoring, with additional maintenance, assistance and document services where feasible.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -30,10 +30,25 @@ function Services() {
     <>
       <PageIntro
         eyebrow="Our services"
-        title="Five services, one accountable team."
-        text="Each service is delivered by our own verified field executives and documented in your inspection report, so nothing depends on a verbal update."
+        title="Land and property monitoring, done properly."
+        text="Our primary services are scheduled land and property monitoring. Additional services are available where they help, subject to location and feasibility."
       />
-      <ServicesGrid heading={false} requestLinks />
+      <section className="bg-background">
+        <div className="mx-auto max-w-7xl px-5 pt-12">
+          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-gold">Primary services</p>
+        </div>
+      </section>
+      <ServicesGrid heading={false} requestLinks items={services.slice(0, 2)} />
+      <section className="bg-background">
+        <div className="mx-auto max-w-7xl px-5">
+          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-gold">Additional services</p>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            Available subject to location and feasibility, with separate charges where applicable. We do not provide
+            legal advice or title verification, and no service can guarantee that encroachment will be prevented.
+          </p>
+        </div>
+      </section>
+      <ServicesGrid heading={false} requestLinks items={services.slice(2)} offset={2} />
       <section className="bg-secondary">
         <div className="mx-auto max-w-7xl px-5 pt-12 pb-20">
           <div className="grid gap-10 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-start">

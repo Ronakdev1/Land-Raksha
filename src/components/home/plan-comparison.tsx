@@ -5,7 +5,7 @@ const rows = [
   { label: "Physical inspections each year", values: plans.map((plan) => plan.inspections) },
   { label: "Visit frequency", values: ["Every two months", "Every month", "Two visits per month"] },
   { label: "Encumbrance Certificate checks", values: ["Not included", "Bi-annual", "Bi-annual"] },
-  { label: "Condition reporting", values: ["Inspection reports", "Monthly reporting", "Detailed monthly summaries"] },
+  { label: "Condition reporting", values: ["Report after each visit", "Report after each visit + monthly update", "Report after each visit + detailed monthly summary"] },
   { label: "Customer support", values: ["WhatsApp and email", "Dedicated support contact", "Priority support and quarterly review"] },
   { label: "Incident escalation", values: ["Standard notifications", "Priority issue notifications", "Priority incident escalation"] },
 ];

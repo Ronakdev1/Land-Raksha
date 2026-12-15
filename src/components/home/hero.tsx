@@ -21,7 +21,7 @@ export function Hero() {
         </h1>
         <p className="mt-7 max-w-xl text-base leading-relaxed text-deep-foreground/75 md:text-lg">{hero.text}</p>
         <div className="mt-10 flex flex-wrap gap-3">
-          <CtaLink to="/plans" variant="solid">
+          <CtaLink to="/contact" variant="solid">
             {hero.primaryCta}
           </CtaLink>
           <CtaLink to="/plans" variant="outlineLight">

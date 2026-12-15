@@ -2,8 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "../components/page-intro";
 import { Audiences } from "../components/home/audiences";
 import { Reasons } from "../components/home/reasons";
-import { Testimonials } from "../components/home/testimonials";
-import { FounderNote } from "../components/home/founder-note";
 import { solution } from "../lib/content";
 import fieldImg from "../assets/field-visit.jpg";
 
@@ -83,8 +81,6 @@ function About() {
       </section>
       <Audiences />
       <Reasons />
-      <Testimonials />
-      <FounderNote />
     </>
   );
 }

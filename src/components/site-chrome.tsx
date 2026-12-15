@@ -154,7 +154,9 @@ export function SiteFooter() {
         </div>
       </div>
       <p className="border-t border-deep-foreground/12 py-5 text-center text-xs text-deep-foreground/50">
-        © Land Raksha. All rights reserved.
+        © Land Raksha. All rights reserved. ·{" "}
+        <Link to="/privacy" className="hover:underline">Privacy Policy</Link> ·{" "}
+        <Link to="/terms" className="hover:underline">Terms of Service</Link>
       </p>
     </footer>
   );

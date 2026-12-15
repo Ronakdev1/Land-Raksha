@@ -8,7 +8,7 @@ export function Process({ heading = true }: { heading?: boolean }) {
         {heading ? (
           <SectionHeading
             eyebrow="How it works"
-            title="From registration to your first report."
+            title="From your first call to your first report."
             text="A short onboarding, then a predictable rhythm of visits and reports for the rest of the year."
           />
         ) : null}

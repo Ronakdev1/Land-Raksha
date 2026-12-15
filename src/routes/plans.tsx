@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "../components/page-intro";
 import { PlanCards } from "../components/home/plan-cards";
 import { PlanComparison } from "../components/home/plan-comparison";
+import { PlanDetails } from "../components/home/plan-details";
 import { contact } from "../lib/site";
 
 export const Route = createFileRoute("/plans")({
@@ -50,6 +51,7 @@ function Plans() {
       />
       <PlanCards heading={false} />
       <PlanComparison />
+      <PlanDetails />
       <section className="bg-secondary">
         <div className="mx-auto max-w-7xl px-5 pt-12 pb-20">
           <div className="grid gap-5 md:grid-cols-3">

@@ -4,10 +4,22 @@ import { whatsappMessageHref } from "../../lib/site";
 import { CtaLink } from "../cta";
 import { SectionHeading } from "../section-heading";
 
-export function ServicesGrid({ heading = true, requestLinks = false }: { heading?: boolean; requestLinks?: boolean }) {
+type Service = (typeof services)[number];
+
+export function ServicesGrid({
+  heading = true,
+  requestLinks = false,
+  items = services,
+  offset = 0,
+}: {
+  heading?: boolean;
+  requestLinks?: boolean;
+  items?: readonly Service[];
+  offset?: number;
+}) {
   return (
     <section className="bg-background">
-      <div className={`mx-auto max-w-7xl px-5 ${heading ? "py-20 md:py-24" : "pt-12 pb-20"}`}>
+      <div className={`mx-auto max-w-7xl px-5 ${heading ? "py-20 md:py-24" : "pt-12 pb-12"}`}>
         {heading ? (
           <SectionHeading
             eyebrow="Our services"
@@ -17,11 +29,11 @@ export function ServicesGrid({ heading = true, requestLinks = false }: { heading
           />
         ) : null}
         <div className={`grid gap-5 md:grid-cols-2 ${heading ? "mt-14" : ""}`}>
-          {services.map((service, index) => (
+          {items.map((service, index) => (
             <article key={service.id} className="flex flex-col rounded-3xl border border-border bg-card p-8 md:p-10">
               <div className="flex items-start justify-between gap-6">
                 <h2 className="font-serif text-2xl">{service.title}</h2>
-                <span className="font-serif text-2xl text-gold/70">{String(index + 1).padStart(2, "0")}</span>
+                <span className="font-serif text-2xl text-gold/70">{String(offset + index + 1).padStart(2, "0")}</span>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{service.body}</p>
               <p className="mt-6 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-gold">Clear deliverables</p>
