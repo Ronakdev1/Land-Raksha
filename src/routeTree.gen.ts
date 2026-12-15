@@ -11,8 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as CancellationRefundRouteImport } from './routes/cancellation-refund'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CoverageRouteImport } from './routes/coverage'
+import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as PlansRouteImport } from './routes/plans'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -29,6 +31,11 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CancellationRefundRoute = CancellationRefundRouteImport.update({
+  id: '/cancellation-refund',
+  path: '/cancellation-refund',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -37,6 +44,11 @@ const ContactRoute = ContactRouteImport.update({
 const CoverageRoute = CoverageRouteImport.update({
   id: '/coverage',
   path: '/coverage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DisclaimerRoute = DisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HowItWorksRoute = HowItWorksRouteImport.update({
@@ -68,8 +80,10 @@ const TermsRoute = TermsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/cancellation-refund': typeof CancellationRefundRoute
   '/contact': typeof ContactRoute
   '/coverage': typeof CoverageRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/how-it-works': typeof HowItWorksRoute
   '/plans': typeof PlansRoute
   '/privacy': typeof PrivacyRoute
@@ -79,8 +93,10 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/cancellation-refund': typeof CancellationRefundRoute
   '/contact': typeof ContactRoute
   '/coverage': typeof CoverageRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/how-it-works': typeof HowItWorksRoute
   '/plans': typeof PlansRoute
   '/privacy': typeof PrivacyRoute
@@ -91,8 +107,10 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/cancellation-refund': typeof CancellationRefundRoute
   '/contact': typeof ContactRoute
   '/coverage': typeof CoverageRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/how-it-works': typeof HowItWorksRoute
   '/plans': typeof PlansRoute
   '/privacy': typeof PrivacyRoute
@@ -104,8 +122,10 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/cancellation-refund'
     | '/contact'
     | '/coverage'
+    | '/disclaimer'
     | '/how-it-works'
     | '/plans'
     | '/privacy'
@@ -115,8 +135,10 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/cancellation-refund'
     | '/contact'
     | '/coverage'
+    | '/disclaimer'
     | '/how-it-works'
     | '/plans'
     | '/privacy'
@@ -126,8 +148,10 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/cancellation-refund'
     | '/contact'
     | '/coverage'
+    | '/disclaimer'
     | '/how-it-works'
     | '/plans'
     | '/privacy'
@@ -138,8 +162,10 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  CancellationRefundRoute: typeof CancellationRefundRoute
   ContactRoute: typeof ContactRoute
   CoverageRoute: typeof CoverageRoute
+  DisclaimerRoute: typeof DisclaimerRoute
   HowItWorksRoute: typeof HowItWorksRoute
   PlansRoute: typeof PlansRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -163,6 +189,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cancellation-refund': {
+      id: '/cancellation-refund'
+      path: '/cancellation-refund'
+      fullPath: '/cancellation-refund'
+      preLoaderRoute: typeof CancellationRefundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -175,6 +208,13 @@ declare module '@tanstack/react-router' {
       path: '/coverage'
       fullPath: '/coverage'
       preLoaderRoute: typeof CoverageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/disclaimer': {
+      id: '/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/disclaimer'
+      preLoaderRoute: typeof DisclaimerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/how-it-works': {
@@ -218,8 +258,10 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  CancellationRefundRoute: CancellationRefundRoute,
   ContactRoute: ContactRoute,
   CoverageRoute: CoverageRoute,
+  DisclaimerRoute: DisclaimerRoute,
   HowItWorksRoute: HowItWorksRoute,
   PlansRoute: PlansRoute,
   PrivacyRoute: PrivacyRoute,

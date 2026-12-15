@@ -146,11 +146,15 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-      <p className="border-t border-deep-foreground/12 py-5 text-center text-xs text-deep-foreground/50">
-        © Land Raksha. All rights reserved. ·{" "}
-        <Link to="/privacy" className="hover:underline">Privacy Policy</Link> ·{" "}
-        <Link to="/terms" className="hover:underline">Terms of Service</Link>
-      </p>
+      <div className="border-t border-deep-foreground/12 px-5 py-5 text-center text-xs text-deep-foreground/50">
+        <p>© Land Raksha. All rights reserved.</p>
+        <nav aria-label="Legal" className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+          <Link to="/privacy" className="hover:underline">Privacy Policy</Link>
+          <Link to="/disclaimer" className="hover:underline">Disclaimer</Link>
+          <Link to="/terms" className="hover:underline">Terms & Conditions</Link>
+          <Link to="/cancellation-refund" className="hover:underline">Cancellation & Refund</Link>
+        </nav>
+      </div>
     </footer>
   );
 }
