@@ -55,7 +55,9 @@ export function PropertyEnquiryForm() {
       }
       window.__lovableEvents?.track?.("project.cta_clicked", { cta: "enquire" });
       form.reset();
-      setSentHref(whatsappMessageHref(whatsappMessage(parsed.data)));
+      const href = whatsappMessageHref(whatsappMessage(parsed.data));
+      setSentHref(href);
+      window.location.assign(href);
     } catch {
       setError("We could not save your enquiry. Please try again or use the direct WhatsApp link.");
     } finally {
@@ -69,7 +71,7 @@ export function PropertyEnquiryForm() {
         <CheckCircle2 aria-hidden="true" className="h-8 w-8 text-forest" />
         <h2 className="mt-4 font-serif text-2xl">Thank you — your enquiry has been received.</h2>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Our team will get back to you soon. For a faster reply, you can also send the same details on WhatsApp.
+          WhatsApp is opening with your details filled in — just tap send. If it did not open, use the button below.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
           <a href={sentHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-deep px-6 py-3 text-sm font-semibold text-deep-foreground hover:bg-deep/90">
