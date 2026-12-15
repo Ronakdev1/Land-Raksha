@@ -2,7 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { LogoMark } from "./logo";
-import { contact } from "../lib/site";
+import { ReachUs } from "./reach-us";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -118,35 +118,7 @@ export function SiteFooter() {
           </div>
           <div className="text-sm">
             <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold">Reach us</p>
-            <ul className="mt-4 space-y-2 text-deep-foreground/75">
-              <li>
-                <a href={contact.phoneHref} className="hover:text-deep-foreground hover:underline">
-                  {contact.phone}
-                </a>
-              </li>
-              <li>
-                <a href={contact.whatsappHref} target="_blank" rel="noreferrer" className="hover:text-deep-foreground hover:underline">
-                  WhatsApp us
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${contact.email}`} className="hover:text-deep-foreground hover:underline">
-                  {contact.email}
-                </a>
-              </li>
-              <li>{contact.hours}</li>
-              <li className="pt-2 leading-relaxed">
-                {contact.name}
-                <br />
-                {contact.address.line1}
-                <br />
-                {contact.address.line2}
-                <br />
-                {contact.address.city}
-                <br />
-                {contact.address.country}
-              </li>
-            </ul>
+            <ReachUs className="mt-4 text-sm text-deep-foreground/75" />
           </div>
           <div className="text-sm">
             <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold">What we do</p>
