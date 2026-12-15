@@ -29,7 +29,7 @@ export const Route = createFileRoute("/plans")({
 const terms = [
   {
     title: "One property, one subscription",
-    body: "Each plan covers a single property for twelve months from the date onboarding is complete. Multiple properties are quoted separately.",
+    body: "Each plan covers a single property for twelve months from the date onboarding is complete. Multiple properties are quoted separately. Standard pricing covers properties within Hyderabad and HMDA limits; properties in outer Telangana districts are quoted separately.",
   },
   {
     title: "Prices exclude GST",

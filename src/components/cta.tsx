@@ -30,6 +30,10 @@ type Common = {
   onClick?: () => void;
 };
 
+export function ctaClasses(variant: keyof typeof variants = "solid", className = "") {
+  return `${base} ${variants[variant]} ${className}`;
+}
+
 export function CtaLink({
   children,
   variant = "solid",
@@ -38,7 +42,7 @@ export function CtaLink({
   href,
   onClick,
 }: Common & { to?: SiteRoute; href?: string }) {
-  const classes = `${base} ${variants[variant]} ${className}`;
+  const classes = ctaClasses(variant, className);
   if (to) {
     return (
       <Link to={to} className={classes} onClick={onClick}>

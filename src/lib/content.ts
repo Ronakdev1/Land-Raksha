@@ -240,8 +240,6 @@ export const plans: Plan[] = [
     features: [
       "24 physical inspections annually",
       "All Active services",
-      "Bi-annual Encumbrance Certificate (EC) check",
-      "Two visits per month",
       "Priority field-team scheduling",
       "Detailed monthly property condition summaries",
       "Maintenance and fencing coordination",

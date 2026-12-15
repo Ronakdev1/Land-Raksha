@@ -20,7 +20,7 @@ function whatsappMessage(data: PropertyEnquiryInput) {
   ].join("\n");
 }
 
-export function PropertyEnquiryForm() {
+export function PropertyEnquiryForm({ plan }: { plan?: string | undefined }) {
   const submitEnquiry = useServerFn(submitPropertyEnquiry);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -94,6 +94,12 @@ export function PropertyEnquiryForm() {
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           Your details are kept private and seen only by our team. You will see a confirmation once your enquiry is received.
         </p>
+        {plan ? (
+          <p className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-gold/40 bg-secondary px-4 py-2 text-sm font-medium">
+            <span className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-gold">Selected plan</span>
+            {plan}
+          </p>
+        ) : null}
       </div>
       <div className="mt-7 grid gap-5 sm:grid-cols-2">
         <label className="text-sm font-medium">
@@ -121,7 +127,15 @@ export function PropertyEnquiryForm() {
         </label>
         <label className="text-sm font-medium sm:col-span-2">
           Message
-          <textarea name="message" rows={5} maxLength={1500} required className={fieldClass} placeholder="Share the survey number if available, and tell us what you need help with." />
+          <textarea
+            name="message"
+            rows={5}
+            maxLength={1500}
+            required
+            defaultValue={plan ? `I would like to enquire about the ${plan} plan.` : ""}
+            className={fieldClass}
+            placeholder="Share the survey number if available, and tell us what you need help with."
+          />
         </label>
       </div>
       <div className="hidden" aria-hidden="true">

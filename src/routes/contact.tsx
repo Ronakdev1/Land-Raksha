@@ -5,7 +5,11 @@ import { PropertyEnquiryForm } from "../components/property-enquiry-form";
 import { ReachUs } from "../components/reach-us";
 import { contact } from "../lib/site";
 
+type ContactSearch = { plan?: string };
+
 export const Route = createFileRoute("/contact")({
+  validateSearch: (search: Record<string, unknown>): ContactSearch =>
+    typeof search["plan"] === "string" && search["plan"].trim() ? { plan: search["plan"].trim() } : {},
   head: () => ({
     meta: [
       { title: "Contact Us — Land Raksha" },
@@ -40,6 +44,8 @@ const details = [
 ];
 
 function Contact() {
+  const { plan } = Route.useSearch();
+
   return (
     <>
       <PageIntro
@@ -65,7 +71,7 @@ function Contact() {
             ))}
           </div>
           <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-start">
-            <PropertyEnquiryForm />
+            <PropertyEnquiryForm plan={plan} />
             <div className="grid gap-5">
               <div className="rounded-2xl border border-border bg-secondary p-7">
                 <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold">Reach us</p>

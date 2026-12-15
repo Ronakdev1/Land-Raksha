@@ -1,5 +1,6 @@
+import { Link } from "@tanstack/react-router";
 import { plans } from "../../lib/content";
-import { CtaLink } from "../cta";
+import { ctaClasses } from "../cta";
 import { SectionHeading } from "../section-heading";
 
 export function PlanCards({ heading = true }: { heading?: boolean }) {
@@ -57,16 +58,16 @@ export function PlanCards({ heading = true }: { heading?: boolean }) {
               <p className={`mt-6 text-xs ${p.recommended ? "text-deep-foreground/55" : "text-muted-foreground"}`}>
                 {p.frequency}
               </p>
-              <CtaLink
+              <Link
                 to="/contact"
-                variant={p.recommended ? "solid" : "outlineDark"}
-                className="mt-5 w-full"
+                search={{ plan: p.name }}
+                className={ctaClasses(p.recommended ? "solid" : "outlineDark", "mt-5 w-full")}
                 onClick={() =>
                   window.__lovableEvents?.track?.("project.cta_clicked", { cta: "plan", plan: p.name })
                 }
               >
                 Choose {p.name}
-              </CtaLink>
+              </Link>
             </div>
           ))}
         </div>
