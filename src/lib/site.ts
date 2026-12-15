@@ -5,8 +5,15 @@ export function whatsappMessageHref(message: string) {
 }
 
 export const contact = {
+  name: "Land Raksha",
   phone: "+91 98856 23222",
   phoneHref: "tel:+919885623222",
+  address: {
+    line1: "Plot No 11",
+    line2: "Madhapur",
+    city: "Hyderabad, Telangana - 500081",
+    country: "India",
+  },
   whatsappHref: `${wa}Hello%20Land%20Raksha%2C%20I%20would%20like%20to%20enquire%20about%20property%20monitoring.`,
   whatsappEnquireHref: `${wa}Hello%20Land%20Raksha%2C%20I%20would%20like%20to%20enquire%20about%20property%20monitoring.`,
   whatsappRegisterHref: `${wa}Hello%20Land%20Raksha%2C%20I%20would%20like%20to%20register%20my%20property.%20My%20survey%20number%2C%20village%20and%20property%20type%20are%3A`,

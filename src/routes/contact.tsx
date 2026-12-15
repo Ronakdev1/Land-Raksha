@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Clock, Mail, MessageCircle, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageIntro } from "../components/page-intro";
 import { PropertyEnquiryForm } from "../components/property-enquiry-form";
 import { contact } from "../lib/site";
@@ -66,6 +66,23 @@ function Contact() {
           <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-start">
             <PropertyEnquiryForm />
             <div className="grid gap-5">
+              <div className="rounded-2xl border border-border bg-secondary p-7">
+                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold">Reach us</p>
+                <p className="mt-3 flex items-start gap-2 text-sm text-muted-foreground">
+                  <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>
+                    {contact.name}
+                    <br />
+                    {contact.address.line1}
+                    <br />
+                    {contact.address.line2}
+                    <br />
+                    {contact.address.city}
+                    <br />
+                    {contact.address.country}
+                  </span>
+                </p>
+              </div>
               <div className="rounded-2xl border border-border bg-secondary p-7">
                 <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold">Opening hours</p>
                 <p className="mt-3 flex items-start gap-2 text-sm text-muted-foreground">

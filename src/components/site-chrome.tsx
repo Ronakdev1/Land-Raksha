@@ -135,6 +135,17 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>{contact.hours}</li>
+              <li className="pt-2 leading-relaxed">
+                {contact.name}
+                <br />
+                {contact.address.line1}
+                <br />
+                {contact.address.line2}
+                <br />
+                {contact.address.city}
+                <br />
+                {contact.address.country}
+              </li>
             </ul>
           </div>
           <div className="text-sm">
