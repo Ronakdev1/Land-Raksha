@@ -5,7 +5,7 @@ import { Eyebrow } from "../eyebrow";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-deep text-deep-foreground">
+    <section id="hero" className="relative overflow-hidden bg-deep text-deep-foreground">
       <img
         src={heroImg}
         alt="Aerial view of a plotted land layout near Hyderabad at golden hour"

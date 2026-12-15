@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronDown, MessageCircle, X } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { LogoMark } from "./logo";
 import { contact } from "../lib/site";
@@ -42,8 +42,37 @@ function NavItems({ onNavigate }: { onNavigate?: () => void }) {
 export function SiteHeader() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [openPath, setOpenPath] = useState<string | null>(null);
+  const [pastHero, setPastHero] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const open = openPath === pathname;
+  const isHome = pathname === "/";
+  const showNav = !isHome || pastHero;
+
+  useEffect(() => {
+    if (!isHome) {
+      setPastHero(false);
+      return;
+    }
+    const hero = document.getElementById("hero");
+    if (!hero) {
+      setPastHero(true);
+      return;
+    }
+    const update = () => {
+      setPastHero(hero.getBoundingClientRect().bottom <= 80);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [isHome]);
+
+  useEffect(() => {
+    if (!showNav) setOpenPath(null);
+  }, [showNav]);
 
   useEffect(() => {
     if (!open) return;
@@ -67,17 +96,19 @@ export function SiteHeader() {
         <Link to="/" aria-label="Land Raksha home" onClick={() => setOpenPath(null)}>
           <LogoMark size="h-8" textClass="text-2xl" />
         </Link>
-        <button
-          type="button"
-          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={open}
-          aria-controls="site-navigation"
-          onClick={() => setOpenPath(open ? null : pathname)}
-          className="flex h-11 items-center justify-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold text-foreground transition-colors hover:border-gold hover:bg-secondary"
-        >
-          Menu
-          {open ? <X aria-hidden="true" className="h-4 w-4" /> : <ChevronDown aria-hidden="true" className="h-4 w-4" />}
-        </button>
+        {showNav ? (
+          <button
+            type="button"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={open}
+            aria-controls="site-navigation"
+            onClick={() => setOpenPath(open ? null : pathname)}
+            className="flex h-11 items-center justify-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold text-foreground transition-colors hover:border-gold hover:bg-secondary"
+          >
+            Menu
+            {open ? <X aria-hidden="true" className="h-4 w-4" /> : <ChevronDown aria-hidden="true" className="h-4 w-4" />}
+          </button>
+        ) : null}
 
         {open ? (
           <div
@@ -85,16 +116,6 @@ export function SiteHeader() {
             className="absolute right-0 top-[calc(100%+0.5rem)] w-64 max-w-[calc(100vw-2.5rem)] rounded-2xl border border-border bg-background p-3 shadow-xl animate-in fade-in slide-in-from-top-2 duration-150"
           >
             <NavItems onNavigate={() => setOpenPath(null)} />
-            <a
-              href={contact.whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => setOpenPath(null)}
-              className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-deep px-5 py-3 text-sm font-semibold text-deep-foreground transition-colors hover:bg-deep/90"
-            >
-              <MessageCircle aria-hidden="true" className="h-4 w-4" />
-              WhatsApp us
-            </a>
           </div>
         ) : null}
       </div>

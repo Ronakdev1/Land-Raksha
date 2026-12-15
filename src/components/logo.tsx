@@ -5,7 +5,7 @@ export function LogoMark({ size = "h-10", textClass = "text-xl" }: { size?: stri
     <span className="flex items-center gap-2.5">
       <img src={logoSymbol} alt="" aria-hidden="true" className={`${size} w-auto object-contain`} />
       <span className={`font-serif font-bold leading-none tracking-tight ${textClass}`}>
-        Land <span className="text-gold">Raksha</span>
+        LAND <span className="text-gold">RAKSHA</span>
       </span>
     </span>
   );
