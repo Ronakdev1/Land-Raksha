@@ -108,7 +108,16 @@ export function PropertyEnquiryForm({ plan }: { plan?: string | undefined }) {
         </label>
         <label className="text-sm font-medium">
           Phone / WhatsApp
-          <input name="phone" type="tel" autoComplete="tel" maxLength={30} required className={fieldClass} placeholder="+91 98765 43210" />
+          <input
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            maxLength={30}
+            required
+            className={fieldClass}
+            placeholder="+44 7700 900077 or +91 98765 43210"
+          />
+          <span className="mt-2 block text-xs text-muted-foreground">Include country code (e.g., +1, +44, +971, +91)</span>
         </label>
         <label className="text-sm font-medium">
           City / Country
