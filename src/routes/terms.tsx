@@ -8,7 +8,7 @@ export const Route = createFileRoute("/terms")({
       { title: "Terms & Conditions — Land Raksha" },
       {
         name: "description",
-        content: "Terms for Land Raksha property inspections, annual protection plans, reports and additional services.",
+        content: "Terms for Land Raksha property inspections, monthly and yearly protection plans, reports and additional services.",
       },
       { property: "og:title", content: "Terms & Conditions — Land Raksha" },
       {
@@ -35,14 +35,15 @@ function Terms() {
         },
         {
           h: "Enquiries and plan confirmation",
-          p: "An enquiry, WhatsApp message or sample report does not create a subscription. A plan begins only after we confirm service availability, the property, selected plan, payment and onboarding schedule with you. Each annual plan covers one property for twelve months from the confirmed onboarding date unless we agree otherwise in writing.",
+          p: "An enquiry, WhatsApp message or sample report does not create a subscription. A plan begins only after we confirm service availability, the property, selected plan, billing option, payment and onboarding schedule with you. Each plan covers one property; annual plans run for twelve months from the confirmed onboarding date unless we agree otherwise in writing.",
         },
         {
           h: "Plans, prices and payment",
           points: [
-            "Basic Raksha: ₹6,999 a year for 6 physical inspections.",
-            "Active Raksha: ₹11,999 a year for 12 physical inspections.",
-            "Premium Raksha: ₹19,999 a year for 24 physical inspections.",
+            "Basic Raksha: ₹8,999 a year, or ₹999 a month billed quarterly at ₹2,997, for 6 physical inspections a year.",
+            "Active Raksha: ₹14,999 a year, or ₹1,599 a month, for 12 physical inspections a year.",
+            "Premium Raksha: ₹23,999 a year, or ₹2,499 a month, for 24 physical inspections a year.",
+            "One-Time Trial Inspection: ₹1,999 for one physical visit; the full fee is credited when you upgrade to an annual plan within 14 days.",
             "Prices are exclusive of GST and any separately approved third-party or government charges.",
             "Payment is arranged directly after plan confirmation; this website does not process card payments.",
           ],

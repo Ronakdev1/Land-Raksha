@@ -11,7 +11,7 @@ const checks = [
 
 export function SampleReport() {
   return (
-    <section className="bg-secondary/40">
+    <section id="sample-report" className="scroll-mt-24 bg-secondary/40">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-2 md:items-center md:py-24">
         <div>
           <SectionHeading

@@ -4,10 +4,10 @@ import { SectionHeading } from "../section-heading";
 const rows = [
   { label: "Physical inspections each year", values: plans.map((plan) => plan.inspections) },
   { label: "Visit frequency", values: ["Every two months", "Every month", "Two visits per month"] },
-  { label: "Encumbrance Certificate checks", values: ["Not included", "Bi-annual", "Bi-annual"] },
-  { label: "Condition reporting", values: ["Report after each visit", "Report after each visit + monthly update", "Report after each visit + detailed monthly summary"] },
-  { label: "Customer support", values: ["WhatsApp and email", "Dedicated support contact", "Priority support and quarterly review"] },
-  { label: "Incident escalation", values: ["Standard notifications", "Priority issue notifications", "Priority incident escalation"] },
+  { label: "IGRS EC & Bhu Bharati checks", values: ["Not included", "Quarterly", "Quarterly"] },
+  { label: "Inspection evidence", values: ["GPS photos + 60-sec 360° video", "GPS photos + 60-sec 360° video", "GPS photos + 60-sec 360° video"] },
+  { label: "72-hour emergency visits", values: ["Available separately", "1 free each year", "2 free each year"] },
+  { label: "Customer support", values: ["WhatsApp and email", "Priority WhatsApp support", "Dedicated relationship manager"] },
 ];
 
 export function PlanComparison() {

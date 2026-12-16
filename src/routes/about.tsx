@@ -58,9 +58,6 @@ function About() {
                 caretaker. We act as your documented eyes and hands on the ground.
               </p>
               <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground">{solution.text}</p>
-              <div className="mt-8 rounded-2xl border border-border bg-secondary p-6">
-                <p className="text-sm leading-relaxed text-muted-foreground">{solution.disclaimer}</p>
-              </div>
             </div>
             <img
               src={fieldImg}

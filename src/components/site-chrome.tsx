@@ -1,40 +1,33 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronDown } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { ctaClasses } from "./cta";
 import { LogoMark } from "./logo";
 import { ReachUs } from "./reach-us";
 
-const nav = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About Us" },
-  { to: "/services", label: "Our Services" },
-  { to: "/plans", label: "Protection Plans" },
-  { to: "/how-it-works", label: "How It Works" },
-  { to: "/contact", label: "Contact Us" },
+const sectionNav = [
+  { hash: "solution", label: "Our Solution" },
+  { hash: "plans", label: "Protection Plans" },
+  { hash: "sample-report", label: "Sample Report" },
+  { hash: "coverage", label: "Coverage Areas" },
+  { hash: "faq", label: "FAQ" },
 ] as const;
 
-function NavItems({ onNavigate }: { onNavigate?: () => void }) {
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
+function NavItems({ onNavigate, mobile = false }: { onNavigate?: () => void; mobile?: boolean }) {
+  const linkClass = mobile
+    ? "rounded-xl px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+    : "rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground";
 
   return (
-    <nav aria-label="Main navigation" className="grid gap-1.5">
-      {nav.map((item) => {
-        const active = pathname === item.to;
-        return (
-          <Link
-            key={item.to}
-            to={item.to}
-            onClick={onNavigate}
-            activeOptions={{ exact: true }}
-            className={`relative flex items-center rounded-xl px-4 py-3 text-sm transition-colors ${
-              active ? "bg-secondary font-semibold text-foreground" : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
-            }`}
-          >
-            {active ? <span aria-hidden="true" className="absolute left-0 h-6 w-0.5 rounded-full bg-gold" /> : null}
-            {item.label}
-          </Link>
-        );
-      })}
+    <nav aria-label="Main navigation" className={mobile ? "grid gap-1" : "flex items-center gap-1"}>
+      <Link to="/" onClick={onNavigate} className={linkClass}>
+        Home
+      </Link>
+      {sectionNav.map((item) => (
+        <Link key={item.hash} to="/" hash={item.hash} onClick={onNavigate} className={linkClass}>
+          {item.label}
+        </Link>
+      ))}
     </nav>
   );
 }
@@ -44,7 +37,6 @@ export function SiteHeader() {
   const [openPath, setOpenPath] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const open = openPath === pathname;
-  const current = nav.find((item) => item.to === pathname);
 
   useEffect(() => {
     if (!open) return;
@@ -68,27 +60,38 @@ export function SiteHeader() {
         <Link to="/" aria-label="Land Raksha home" onClick={() => setOpenPath(null)}>
           <LogoMark size="h-8" textClass="text-2xl" />
         </Link>
+
+        <div className="hidden items-center gap-2 lg:flex">
+          <NavItems />
+          <Link to="/contact" className={ctaClasses("gold", "ml-2 px-5 py-2.5")}>
+            Contact Us
+          </Link>
+        </div>
+
         <button
           type="button"
-          aria-label="Open page list"
+          aria-label="Open navigation"
           aria-expanded={open}
           aria-controls="site-navigation"
           onClick={() => setOpenPath(open ? null : pathname)}
-          className="flex h-11 items-center justify-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold text-foreground transition-colors hover:border-gold hover:bg-secondary"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-gold hover:bg-secondary lg:hidden"
         >
-          {current ? current.label : "Pages"}
-          <ChevronDown
-            aria-hidden="true"
-            className={`h-4 w-4 transition-transform duration-150 ${open ? "rotate-180" : ""}`}
-          />
+          {open ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" />}
         </button>
 
         {open ? (
           <div
             id="site-navigation"
-            className="absolute right-0 top-[calc(100%+0.5rem)] max-h-[70vh] w-64 max-w-[calc(100vw-2.5rem)] overflow-y-auto rounded-2xl border border-border bg-background p-3 shadow-xl animate-in fade-in slide-in-from-top-2 duration-150"
+            className="absolute top-[calc(100%+0.5rem)] right-5 left-5 max-h-[70vh] overflow-y-auto rounded-2xl border border-border bg-background p-3 shadow-xl animate-in fade-in slide-in-from-top-2 duration-150 lg:hidden"
           >
-            <NavItems onNavigate={() => setOpenPath(null)} />
+            <NavItems mobile onNavigate={() => setOpenPath(null)} />
+            <Link
+              to="/contact"
+              onClick={() => setOpenPath(null)}
+              className={ctaClasses("gold", "mt-3 w-full")}
+            >
+              Contact Us
+            </Link>
           </div>
         ) : null}
       </div>
@@ -107,13 +110,12 @@ export function SiteFooter() {
           <div className="text-sm">
             <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold">Pages</p>
             <ul className="mt-4 space-y-2 text-deep-foreground/75">
-              {nav.map((item) => (
-                <li key={item.to}>
-                  <Link to={item.to} className="hover:text-deep-foreground hover:underline">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+              <li><Link to="/" className="hover:text-deep-foreground hover:underline">Home</Link></li>
+              <li><Link to="/about" className="hover:text-deep-foreground hover:underline">About Us</Link></li>
+              <li><Link to="/services" className="hover:text-deep-foreground hover:underline">Our Services</Link></li>
+              <li><Link to="/plans" className="hover:text-deep-foreground hover:underline">Protection Plans</Link></li>
+              <li><Link to="/how-it-works" className="hover:text-deep-foreground hover:underline">How It Works</Link></li>
+              <li><Link to="/contact" className="hover:text-deep-foreground hover:underline">Contact Us</Link></li>
             </ul>
           </div>
           <div className="text-sm">

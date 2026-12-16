@@ -13,8 +13,8 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader, SiteFooter } from "../components/site-chrome";
-import { ScrollReveal } from "../components/scroll-reveal";
 import { ScrollToTop } from "../components/scroll-to-top";
+import { FloatingWhatsApp } from "../components/floating-whatsapp";
 
 function NotFoundComponent() {
   return (
@@ -138,7 +138,7 @@ function RootComponent() {
           <SiteFooter />
         </div>
         <ScrollToTop />
-        <ScrollReveal />
+        <FloatingWhatsApp />
       </div>
     </QueryClientProvider>
   );

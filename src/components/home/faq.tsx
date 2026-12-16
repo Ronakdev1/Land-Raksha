@@ -3,7 +3,7 @@ import { SectionHeading } from "../section-heading";
 
 export function Faq() {
   return (
-    <section className="bg-background">
+    <section id="faq" className="scroll-mt-24 bg-background">
       <div className="mx-auto max-w-4xl px-5 py-20 md:py-24">
         <SectionHeading eyebrow="FAQ" title="Frequently asked questions" text="Straight answers before you get in touch." />
         <div className="mt-10 divide-y divide-border rounded-3xl border border-border bg-card">

@@ -4,16 +4,16 @@ export const hero = {
   eyebrow: "Land & Property Monitoring · Hyderabad & Telangana",
   titleLead: "Your Land. Our Responsibility.",
   titleTurn: "Your Peace of Mind.",
-  text: "Land Raksha provides scheduled physical property inspections, GPS-tagged photographs, documented reports and local assistance for owners who cannot be on site.",
+  text: "Scheduled physical inspections, GPS-tagged photos, 60-second unedited 360° boundary videos, and Bhu Bharati & IGRS record checks across Hyderabad & Telangana.",
   primaryCta: "Contact us",
   secondaryCta: "Explore our plans",
 };
 
 export const stats = [
-  { value: "6", label: "Checks in every property visit" },
-  { value: "100%", label: "GPS-tagged inspection evidence" },
-  { value: "3", label: "Annual protection plans" },
-  { value: "24h", label: "Target to inform you of an observed issue" },
+  { value: "6", label: "Checks in every physical visit" },
+  { value: "100%", label: "GPS + 360° Video inspection evidence" },
+  { value: "72h", label: "Guarantee for emergency incident visits" },
+  { value: "24h", label: "Alert to inform you of any observed issue" },
 ];
 
 export const problems = [
@@ -46,33 +46,31 @@ export const problems = [
 export const solution = {
   eyebrow: "Our solution",
   title: "Your trusted local eyes on the ground.",
-  text: "Land Raksha is not a security agency and not a broker. We are a documented monitoring service: scheduled visits, fixed viewpoints, honest reports and a local team you can call.",
-  disclaimer:
-    "We never describe a photograph as tamper-proof proof of presence, and we never promise that a property cannot be occupied. We promise that someone reliable will look, record and tell you the truth on schedule.",
+  text: "Land Raksha is a pure-play, zero-brokerage land monitoring watchdog—never a broker trying to sell your plot. We provide scheduled visits, fixed-viewpoint GPS photos, unedited 360° boundary videos, and verified record checks so you always know the exact status of your land.",
   features: [
     {
-      title: "Scheduled property inspections",
-      body: "Visits planned from your plan and assigned to a verified field executive in your area.",
+      title: "Scheduled Property Inspections",
+      body: "Bi-monthly, monthly, or fortnightly visits assigned to a verified field executive.",
     },
     {
-      title: "GPS-tagged photographs",
-      body: "Every visit records device coordinates, accuracy and timestamp, with the limits of that evidence stated openly.",
+      title: "GPS Photos & 60-Sec 360° Video",
+      body: "Every visit includes device coordinates, accuracy (±4 m), timestamp, and an unedited boundary walkthrough video.",
     },
     {
-      title: "Inspection reports",
-      body: "A branded report with checklist findings, observations and recommendations, downloadable as a PDF.",
+      title: "Bhu Bharati & IGRS EC Checks",
+      body: "Periodic online verification of Telangana revenue records and Encumbrance Certificates to flag unauthorized changes early.",
     },
     {
-      title: "Property condition history",
-      body: "A permanent health record for each property, including before and after photographs.",
+      title: "Branded PDF Inspection Reports",
+      body: "Checklist findings, property health status, and visual comparisons delivered via WhatsApp and email.",
     },
     {
-      title: "Maintenance coordination",
-      body: "Verified vendors, written quotations and your approval before any paid work begins.",
+      title: "72-Hour Emergency Visits & Maintenance",
+      body: "Rapid on-demand response for storm/encroachment alerts, plus pre-approved vendor quotes for fencing or clearing.",
     },
     {
-      title: "Incident alerts",
-      body: "Visible encroachment, dumping or damage observed on a visit is reported to you, normally within 24 hours.",
+      title: "Day-1 Plot Protection Add-Ons",
+      body: "Optional installation of weatherproof \"Protected by Land Raksha\" Property ID boards, kadapa boundary stone re-fixing, and VLT tax assistance.",
     },
   ],
 };
@@ -174,16 +172,17 @@ export const modes: Mode[] = [
     title: "Subscribe to a plan",
     text: "Choose Basic, Active or Premium Raksha. We send the payment link, confirm your inspection schedule and start the year of monitoring.",
     cta: "See protection plans",
-    note: "Annual plans from ₹6,999, exclusive of GST.",
+    note: "Plans from ₹999/month or ₹8,999/year, exclusive of GST.",
   },
 ];
 
 export type Plan = {
   name: string;
   summary: string;
-  price: string;
-  cadence: string;
-  note: string;
+  yearlyPrice: string;
+  yearlyNote: string;
+  monthlyPrice: string;
+  monthlyNote: string;
   inspections: string;
   features: string[];
   frequency: string;
@@ -193,60 +192,69 @@ export type Plan = {
 export const plans: Plan[] = [
   {
     name: "Basic Raksha",
-    summary: "Steady oversight for a single plot you cannot visit often.",
-    price: "6,999",
-    cadence: "year",
-    note: "Exclusive of GST · 6 inspections",
+    summary: "Bi-Monthly — 6 visits/year",
+    yearlyPrice: "8,999",
+    yearlyNote: "Save ₹2,989 · Exclusive of GST",
+    monthlyPrice: "999",
+    monthlyNote: "Billed quarterly at ₹2,997 · Exclusive of GST",
     inspections: "6",
     features: [
-      "6 physical inspections annually",
-      "GPS-tagged photographs",
-      "Inspection reports",
-      "Boundary and visible encroachment observations",
-      "WhatsApp and email notifications",
-      "Basic maintenance reminders",
-      "Maintenance vendor coordination on request",
+      "1 visit every 2 months",
+      "GPS-tagged photos",
+      "60-sec 360° boundary video",
+      "Branded PDF report via WhatsApp & email",
     ],
     frequency: "One inspection approximately every two months",
   },
   {
     name: "Active Raksha",
-    summary: "Our most chosen plan for NRIs and outstation owners.",
-    price: "11,999",
-    cadence: "year",
-    note: "Exclusive of GST · 12 inspections",
+    summary: "Monthly — 12 visits/year",
+    yearlyPrice: "14,999",
+    yearlyNote: "Save ₹4,189 · Exclusive of GST",
+    monthlyPrice: "1,599",
+    monthlyNote: "Cancel anytime · Exclusive of GST",
     inspections: "12",
     features: [
-      "12 physical inspections annually",
-      "All Basic services",
-      "Bi-annual Encumbrance Certificate (EC) check",
-      "Monthly condition update after each visit",
-      "Detailed surroundings observations",
-      "Priority issue notifications",
-      "Cleaning and maintenance coordination",
-      "One annual property condition review",
-      "Dedicated customer support contact",
+      "1 visit every month",
+      "GPS photos & 60-sec 360° boundary video",
+      "Quarterly IGRS EC & Bhu Bharati record checks",
+      "1 Free 72-hour emergency visit/year",
+      "Priority WhatsApp support",
     ],
     frequency: "One inspection approximately every month",
     recommended: true,
   },
   {
     name: "Premium Raksha",
-    summary: "Close watch for high-value land, multiple concerns and investors.",
-    price: "19,999",
-    cadence: "year",
-    note: "Exclusive of GST · 24 inspections",
+    summary: "Fortnightly — 24 visits/year",
+    yearlyPrice: "23,999",
+    yearlyNote: "Save ₹5,989 · Exclusive of GST",
+    monthlyPrice: "2,499",
+    monthlyNote: "Cancel anytime · Exclusive of GST",
     inspections: "24",
     features: [
-      "24 physical inspections annually",
-      "All Active services",
-      "Priority field-team scheduling",
-      "Detailed monthly property condition summaries",
-      "Maintenance and fencing coordination",
-      "Quarterly customer review",
-      "Priority incident escalation",
+      "2 visits every month",
+      "GPS photos & 60-sec 360° boundary video",
+      "Quarterly IGRS EC & Bhu Bharati record checks",
+      "2 Free 72-hour emergency visits/year",
+      "Dedicated relationship manager",
     ],
     frequency: "Two visits approximately every month",
+  },
+];
+
+export const coverageCorridors = [
+  {
+    title: "South & Airport Corridor",
+    locations: ["Shamshabad", "Maheshwaram", "Tukkuguda", "Kadthal", "Shadnagar", "Kothur"],
+  },
+  {
+    title: "West & IT Corridor",
+    locations: ["Tellapur", "Kollur", "Mokila", "Shankarpally", "Patancheru", "Sangareddy", "Sadashivpet"],
+  },
+  {
+    title: "North & East Corridor",
+    locations: ["Kompally", "Medchal", "Shamirpet", "Ghatkesar", "Bhongir", "Yadagirigutta"],
   },
 ];
 
@@ -261,7 +269,7 @@ export const reasons = [
   },
   {
     title: "Transparent subscriptions",
-    body: "One annual price, a clear inspection count and no surprise charges for third-party work.",
+    body: "Monthly or yearly billing, a clear inspection count and no surprise charges for third-party work.",
   },
   {
     title: "Named field executives",
@@ -289,19 +297,31 @@ export const visitChecklist = [
 export const faqs = [
   {
     q: "Which locations do you serve?",
-    a: "We serve land and property in Hyderabad and selected parts of Telangana. Share your village or mandal and we will confirm honestly whether we can cover it before you subscribe.",
+    a: "We cover the South & Airport, West & IT, and North & East corridors listed above. Own agricultural land or plots elsewhere in Telangana? Message us your village or mandal for instant coverage confirmation.",
   },
   {
     q: "How often will my property be inspected?",
     a: "Basic Raksha includes 6 physical visits a year (about every two months), Active Raksha 12 (about monthly) and Premium Raksha 24 (about twice a month).",
   },
   {
-    q: "What do the GPS-tagged photographs show?",
-    a: "Each photograph records the device’s coordinates, accuracy and time. They are a useful record of the visit, but like any phone photograph they are not tamper-proof legal proof.",
+    q: "What inspection evidence do I receive?",
+    a: "Every physical visit includes GPS-tagged photos with device coordinates, accuracy and timestamp, plus a 60-second unedited 360° boundary walkthrough video and a branded PDF report on WhatsApp and email.",
+  },
+  {
+    q: "Do you check Bhu Bharati and IGRS records?",
+    a: "Active Raksha and Premium Raksha include quarterly online IGRS Encumbrance Certificate and Bhu Bharati record checks. We flag changes for your review; an online record check is not a guarantee of clear title.",
+  },
+  {
+    q: "Can I pay monthly or yearly?",
+    a: "Yes. Yearly billing saves about 20%. Basic Raksha is ₹999/month billed quarterly at ₹2,997, Active Raksha is ₹1,599/month and Premium Raksha is ₹2,499/month. Annual prices are ₹8,999, ₹14,999 and ₹23,999 respectively, exclusive of GST.",
+  },
+  {
+    q: "Can I try one inspection before subscribing?",
+    a: "Yes. The One-Time Trial Inspection costs ₹1,999 and includes one complete physical visit, GPS photos, a 60-second 360° boundary video and a PDF report. Upgrade to any annual plan within 14 days and we credit 100% of the trial fee.",
   },
   {
     q: "Can you prevent encroachment?",
-    a: "No service can guarantee that. We observe and photograph visible boundary changes, new construction, dumping or occupation signs and inform you, normally within 24 hours of the visit, so you can act early.",
+    a: "No service can guarantee that. We observe and photograph visible boundary changes, new construction, dumping or occupation signs and inform you within 24 hours of the visit, so you can act early.",
   },
   {
     q: "Are maintenance costs included in the plan?",
@@ -313,11 +333,7 @@ export const faqs = [
   },
   {
     q: "How do I subscribe?",
-    a: "Contact us, share your property details, and after we discuss your requirements we confirm the plan, send payment details and agree the visit schedule. There is no app or portal to register on.",
-  },
-  {
-    q: "How will I receive reports?",
-    a: "After each inspection you receive the photographs and a written report on WhatsApp and email.",
+    a: "Contact us, share your property details, and after we discuss your requirements we confirm the plan, billing option, payment details and visit schedule. There is no app or portal to register on.",
   },
 ];
 
@@ -333,7 +349,7 @@ export const planDetails = {
     "Inspection report with photographs after every physical visit (all plans)",
     "Active Raksha: a monthly condition update based on that month’s visit",
     "Premium Raksha: a detailed monthly summary covering both visits that month",
-    "Active and Premium: bi-annual Encumbrance Certificate check results",
+    "Active and Premium: quarterly IGRS Encumbrance Certificate and Bhu Bharati record check results",
   ],
   excluded: [
     "Cleaning, vegetation removal and debris clearing",

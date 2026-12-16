@@ -12,12 +12,12 @@ export const Route = createFileRoute("/plans")({
       {
         name: "description",
         content:
-          "Annual land and property protection plans from ₹6,999 a year: 6, 12 or 24 physical inspections with GPS-tagged evidence and reports.",
+          "Monthly and yearly land protection plans: 6, 12 or 24 annual inspections with GPS photos, 360° boundary videos and reports.",
       },
       { property: "og:title", content: "Protection Plans — Land Raksha" },
       {
         property: "og:description",
-        content: "One annual subscription per property. A fixed number of inspections, reports and evidence.",
+        content: "One subscription per property, with monthly or yearly billing and a fixed annual inspection count.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/plans")({
 const terms = [
   {
     title: "One property, one subscription",
-    body: "Each plan covers a single property for twelve months from the date onboarding is complete. Multiple properties are quoted separately. Standard pricing covers properties within Hyderabad and HMDA limits; properties in outer Telangana districts are quoted separately.",
+    body: "Each plan covers a single property. Annual plans run for twelve months from onboarding; monthly billing follows the payment terms confirmed before you subscribe. Multiple properties are quoted separately. Standard pricing covers properties within Hyderabad and HMDA limits; properties in outer Telangana districts are quoted separately.",
   },
   {
     title: "Prices exclude GST",
@@ -46,8 +46,8 @@ function Plans() {
     <>
       <PageIntro
         eyebrow="Protection plans"
-        title="Annual plans, clearly priced."
-        text="One annual subscription per property. Every plan includes a fixed number of physical inspections, reports and evidence you can rely on."
+        title="Monthly or yearly, clearly priced."
+        text="One subscription per property. Every plan includes a fixed number of physical inspections, GPS and 360° video evidence, and branded reports."
       />
       <PlanCards heading={false} />
       <PlanComparison />
