@@ -243,21 +243,6 @@ export const plans: Plan[] = [
   },
 ];
 
-export const coverageCorridors = [
-  {
-    title: "South & Airport Corridor",
-    locations: ["Shamshabad", "Maheshwaram", "Tukkuguda", "Kadthal", "Shadnagar", "Kothur"],
-  },
-  {
-    title: "West & IT Corridor",
-    locations: ["Tellapur", "Kollur", "Mokila", "Shankarpally", "Patancheru", "Sangareddy", "Sadashivpet"],
-  },
-  {
-    title: "North & East Corridor",
-    locations: ["Kompally", "Medchal", "Shamirpet", "Ghatkesar", "Bhongir", "Yadagirigutta"],
-  },
-];
-
 export const reasons = [
   {
     title: "GPS-tagged evidence",
@@ -297,7 +282,7 @@ export const visitChecklist = [
 export const faqs = [
   {
     q: "Which locations do you serve?",
-    a: "We cover the South & Airport, West & IT, and North & East corridors listed above. Own agricultural land or plots elsewhere in Telangana? Message us your village or mandal for instant coverage confirmation.",
+    a: "We provide land and property monitoring across Hyderabad and Telangana, subject to location and feasibility. Message us your village or mandal and we will confirm whether we can serve your property.",
   },
   {
     q: "How often will my property be inspected?",

@@ -4,8 +4,6 @@ import { Problem } from "../components/home/problem";
 import { Solution } from "../components/home/solution";
 import { SampleReport } from "../components/home/sample-report";
 import { Audiences } from "../components/home/audiences";
-import { PlanCards } from "../components/home/plan-cards";
-import { CoverageAreas } from "../components/home/coverage-areas";
 import { Faq } from "../components/home/faq";
 
 export const Route = createFileRoute("/")({
@@ -37,9 +35,7 @@ function Index() {
       <Problem />
       <Solution />
       <Audiences />
-      <PlanCards />
       <SampleReport />
-      <CoverageAreas />
       <Faq />
     </>
   );

@@ -48,8 +48,8 @@ Common findings:
 
 ## Project rules
 - Shared header/footer live in src/components/site-chrome.tsx and wrap <Outlet /> in __root.tsx. Why: one place for site navigation.
-- Homepage section navigation uses TanStack Link hashes and matching scroll-mt section ids; ScrollToTop handles both hash scrolling and page-top resets. Why: direct links work from every route without a second navigation system.
+- The header uses a current-page dropdown linking to the six separate routes; ScrollToTop handles page-top resets and any remaining hash links. Why: each topic stays on its own page instead of collecting all content on the homepage.
 - Contact details live only in src/lib/site.ts. Why: one place to swap demo details for real ones.
-- All marketing copy, plans, service areas and checklists live in src/lib/content.ts; page sections are components under src/components/home/ that take a `heading` flag. Why: one page can show a section once or twice without repeating its title.
+- All marketing copy, plans and checklists live in src/lib/content.ts; page sections are components under src/components/home/ that take a `heading` flag. Why: one page can show a section once or twice without repeating its title.
 - Logo = cropped symbol image (src/assets/logo-symbol.png) on the left plus the name as live text, via LogoMark. Why: crisp, editable name next to the mark.
 - Scroll animations use CSS view timelines in styles.css on section content and grid cards, with reduced-motion and unsupported-browser fallbacks. Why: every route gets bidirectional reveals without mutating SSR markup during hydration.
