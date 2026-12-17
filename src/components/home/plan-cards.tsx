@@ -80,7 +80,7 @@ export function PlanCards({ heading = true }: { heading?: boolean }) {
                     / {yearly ? "year" : "month"}
                   </span>
                 </p>
-                <p className="mt-2 min-h-8 text-xs uppercase tracking-[0.12em] text-gold">
+                <p className="mt-2 min-h-8 text-xs uppercase leading-relaxed tracking-[0.12em] text-gold">
                   {yearly ? p.yearlyNote : p.monthlyNote}
                 </p>
                 <ul
@@ -113,7 +113,7 @@ export function PlanCards({ heading = true }: { heading?: boolean }) {
           })}
         </div>
 
-        <div className="mt-6 flex flex-col gap-6 rounded-3xl border border-gold/40 bg-gold/10 p-7 md:flex-row md:items-center md:justify-between md:p-9">
+        <div className="mt-6 flex flex-col gap-6 rounded-3xl border border-trial-line bg-trial-surface p-7 md:flex-row md:items-center md:justify-between md:p-9">
           <div className="max-w-3xl">
             <h3 className="font-serif text-2xl">Not ready for a subscription? Start with a One-Time Trial Inspection — ₹1,999</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -124,7 +124,7 @@ export function PlanCards({ heading = true }: { heading?: boolean }) {
             href={trialHref}
             target="_blank"
             rel="noreferrer"
-            className={ctaClasses("gold", "shrink-0")}
+            className={ctaClasses("trial", "shrink-0")}
             onClick={() =>
               window.__lovableEvents?.track?.("project.cta_clicked", { cta: "plan", plan: "One-Time Trial Inspection" })
             }

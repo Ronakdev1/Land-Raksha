@@ -32,6 +32,10 @@
   --color-gold: var(--gold);
   --color-gold-foreground: var(--gold-foreground);
   --color-line: var(--line);
+  --color-trial-surface: var(--trial-surface);
+  --color-trial-line: var(--trial-line);
+  --color-forest-deep: var(--forest-deep);
+  --color-forest-deep-foreground: var(--forest-deep-foreground);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -116,6 +120,10 @@
   --gold: oklch(0.62 0.11 80);
   --gold-foreground: oklch(0.3 0.045 165);
   --line: oklch(0.9 0.018 150);
+  --trial-surface: oklch(0.954 0.0131 82.4);
+  --trial-line: oklch(0.865 0.0366 89.5);
+  --forest-deep: oklch(0.322 0.048 160.2);
+  --forest-deep-foreground: oklch(1 0 0);
 }
 
 .dark {
@@ -159,6 +167,10 @@
   --gold: oklch(0.692 0.1054 79.1);
   --gold-foreground: oklch(0.244 0.0246 168.7);
   --line: oklch(0.983 0.0057 84.6 / 14%);
+  --trial-surface: oklch(0.954 0.0131 82.4);
+  --trial-line: oklch(0.865 0.0366 89.5);
+  --forest-deep: oklch(0.322 0.048 160.2);
+  --forest-deep-foreground: oklch(1 0 0);
 }
 
 @layer base {
