@@ -13,7 +13,7 @@ const checks = [
 export function SampleReport() {
   return (
     <section id="sample-report" className="scroll-mt-24 bg-secondary/40">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-2 md:items-center md:py-24">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 pt-20 pb-14 md:grid-cols-2 md:items-center md:pt-24 md:pb-16">
         <div>
           <SectionHeading
             eyebrow="Sample inspection report"
