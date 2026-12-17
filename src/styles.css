@@ -184,30 +184,3 @@
   background-size: 64px 64px;
 }
 
-/* Scroll reveal: CSS view timelines avoid mutating SSR markup during hydration. */
-@keyframes scroll-reveal {
-  0% {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  15%,
-  80% {
-    opacity: 1;
-    transform: none;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-24px);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    main section > div > *:not(.grid),
-    main section .grid > * {
-      animation: scroll-reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% exit 100%;
-    }
-  }
-}
