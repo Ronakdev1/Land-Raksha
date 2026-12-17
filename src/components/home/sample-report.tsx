@@ -1,4 +1,5 @@
 import { SectionHeading } from "../section-heading";
+import { whatsappMessageHref } from "../../lib/site";
 
 const checks = [
   "Boundary stones and markers",
@@ -61,13 +62,13 @@ export function SampleReport() {
             ))}
           </ul>
           <a
-            href="/sample-inspection-report.pdf"
+            href={whatsappMessageHref("Hi Land Raksha, I would like to request the full Sample Inspection Report PDF.")}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             onClick={() => window.__lovableEvents?.track?.("project.cta_clicked", { cta: "sample_pdf" })}
             className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-deep px-6 py-3 text-sm font-semibold text-deep-foreground transition-colors hover:bg-deep/90"
           >
-            View Full Sample PDF
+            Request Sample PDF on WhatsApp
           </a>
         </div>
       </div>
