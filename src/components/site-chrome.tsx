@@ -64,7 +64,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
-      <div ref={menuRef} className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
+      <div ref={menuRef} className="relative mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-5">
         <Link to="/" aria-label="Land Raksha home" className="shrink-0" onClick={() => setOpenPath(null)}>
           <BrandLogo variant="light" className="h-8 sm:h-9 w-auto shrink-0" />
         </Link>
@@ -74,7 +74,7 @@ export function SiteHeader() {
           aria-expanded={open}
           aria-controls="site-navigation"
           onClick={() => setOpenPath(open ? null : pathname)}
-          className="flex h-11 items-center justify-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold text-foreground transition-colors hover:border-gold hover:bg-secondary"
+          className="flex h-11 min-w-0 items-center justify-center gap-2 rounded-full border border-border bg-card px-3 text-sm font-semibold text-foreground transition-colors hover:border-gold hover:bg-secondary sm:px-4"
         >
           {current ? current.label : "Pages"}
           <ChevronDown
@@ -86,7 +86,7 @@ export function SiteHeader() {
         {open ? (
           <div
             id="site-navigation"
-            className="absolute right-0 top-[calc(100%+0.5rem)] max-h-[70vh] w-64 max-w-[calc(100vw-2.5rem)] overflow-y-auto rounded-2xl border border-border bg-background p-3 shadow-xl animate-in fade-in slide-in-from-top-2 duration-150"
+            className="absolute right-0 top-[calc(100%+0.5rem)] max-h-[70vh] w-72 max-w-[calc(100vw-2.5rem)] overflow-y-auto rounded-2xl border border-border bg-background p-3 shadow-xl animate-in fade-in slide-in-from-top-2 duration-150"
           >
             <div className="border-b border-border px-6 py-4 md:hidden">
               <BrandLogo variant="light" className="h-8 w-auto" />
