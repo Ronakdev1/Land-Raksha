@@ -10,7 +10,7 @@ export const contact = {
   phoneHref: "tel:+919885623222",
   address: {
     line1: "#301, Vision Arcade",
-    line2: "Cyber Hills,Madhapur",
+    line2: "Cyber Hills, Madhapur",
     city: "Hyderabad - 500081",
     country: "Telangana, India",
   },

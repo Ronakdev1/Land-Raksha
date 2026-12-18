@@ -75,6 +75,21 @@ export const solution = {
   ],
 };
 
+export const corePrinciples = [
+  {
+    title: "100% Zero-Brokerage Conflict",
+    body: "We never buy, sell, lease, or broker land. Our only business is unbiased observation and reporting.",
+  },
+  {
+    title: "Verified Local Field Team",
+    body: "Every inspection is carried out by background-verified field executives trained in boundary verification and documentation across Hyderabad and Telangana.",
+  },
+  {
+    title: "On-Site Digital Trail",
+    body: "All photos and 60-second 360° videos are captured on-site with GPS coordinates and timestamps—never edited or recycled. Coordinates reflect the field device’s accuracy at the time of capture.",
+  },
+];
+
 export const audiences = [
   {
     title: "NRIs",

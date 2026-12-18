@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { LogoMark } from "./logo";
+import { BrandLogo } from "./logo";
 import { ReachUs } from "./reach-us";
 
 const nav = [
@@ -65,8 +65,8 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
       <div ref={menuRef} className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
-        <Link to="/" aria-label="Land Raksha home" onClick={() => setOpenPath(null)}>
-          <LogoMark size="h-8" textClass="text-2xl" />
+        <Link to="/" aria-label="Land Raksha home" className="shrink-0" onClick={() => setOpenPath(null)}>
+          <BrandLogo variant="light" className="h-8 sm:h-9 w-auto shrink-0" />
         </Link>
         <button
           type="button"
@@ -88,6 +88,9 @@ export function SiteHeader() {
             id="site-navigation"
             className="absolute right-0 top-[calc(100%+0.5rem)] max-h-[70vh] w-64 max-w-[calc(100vw-2.5rem)] overflow-y-auto rounded-2xl border border-border bg-background p-3 shadow-xl animate-in fade-in slide-in-from-top-2 duration-150"
           >
+            <div className="border-b border-border px-6 py-4 md:hidden">
+              <BrandLogo variant="light" className="h-8 w-auto" />
+            </div>
             <NavItems onNavigate={() => setOpenPath(null)} />
           </div>
         ) : null}
@@ -101,7 +104,7 @@ export function SiteFooter() {
     <footer className="bg-deep text-deep-foreground">
       <div className="mx-auto max-w-7xl px-5 py-16">
         <div className="flex flex-wrap items-center gap-3">
-          <LogoMark size="h-8" textClass="text-3xl" />
+          <BrandLogo variant="dark" className="h-9 w-auto" />
         </div>
         <div className="mt-10 grid gap-10 md:grid-cols-3">
           <div className="text-sm">

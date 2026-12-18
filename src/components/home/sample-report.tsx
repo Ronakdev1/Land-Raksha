@@ -1,4 +1,5 @@
 import { SectionHeading } from "../section-heading";
+import { BrandLogo } from "../logo";
 import { whatsappMessageHref } from "../../lib/site";
 
 const checks = [
@@ -27,9 +28,7 @@ export function SampleReport() {
         <div className="rounded-3xl border border-border bg-card p-6 shadow-lg md:p-8">
           <div className="flex items-center justify-between gap-3 border-b border-border pb-4">
             <div>
-              <p className="font-serif text-lg font-bold">
-                Land <span className="text-gold">Raksha</span>
-              </p>
+              <BrandLogo variant="light" className="h-7 w-auto" />
               <p className="text-xs text-muted-foreground">Property Inspection Report · Sample</p>
             </div>
             <span className="rounded-full bg-forest px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-forest-foreground">

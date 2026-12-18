@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "../components/page-intro";
-import { Audiences } from "../components/home/audiences";
+import { CorePrinciples } from "../components/core-principles";
 import { Reasons } from "../components/home/reasons";
 import { solution } from "../lib/content";
 import fieldImg from "../assets/field-visit.jpg";
@@ -76,7 +76,7 @@ function About() {
           </div>
         </div>
       </section>
-      <Audiences />
+      <CorePrinciples />
       <Reasons />
     </>
   );
