@@ -1,4 +1,4 @@
-const wa = "https://wa.me/919885623222?text=";
+const wa = "https://wa.me/919701610222?text=";
 
 export function whatsappMessageHref(message: string) {
   return `${wa}${encodeURIComponent(message)}`;
@@ -6,8 +6,8 @@ export function whatsappMessageHref(message: string) {
 
 export const contact = {
   name: "Land Raksha",
-  phone: "+91 98856 23222",
-  phoneHref: "tel:+919885623222",
+  phone: "+91 97016 10222",
+  phoneHref: "tel:+919701610222",
   address: {
     line1: "#301, Vision Arcade",
     line2: "Cyber Hills, Madhapur",
