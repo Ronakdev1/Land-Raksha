@@ -51,5 +51,5 @@ Common findings:
 - The header uses a current-page dropdown linking to the six separate routes; ScrollToTop handles page-top resets and any remaining hash links. Why: each topic stays on its own page instead of collecting all content on the homepage.
 - Contact details live only in src/lib/site.ts. Why: one place to swap demo details for real ones.
 - All marketing copy, plans and checklists live in src/lib/content.ts; page sections are components under src/components/home/ that take a `heading` flag. Why: one page can show a section once or twice without repeating its title.
-- Use BrandLogo from src/components/logo.tsx for the shared logo image and uppercase name, with light/dark text variants; the favicon uses the same standalone icon. Why: keep every brand placement consistent.
+- Use BrandLogo from src/components/logo.tsx for the same uploaded logo lockup in every placement, without recoloring or retyping its wordmark; derive the favicon from its standalone symbol. Why: preserve consistent owner-approved artwork.
 - Keep page content fully opaque; do not add scroll-reveal opacity animations or initially hidden content. Why: sections must stay readable while scrolling in either direction on desktop and mobile.
